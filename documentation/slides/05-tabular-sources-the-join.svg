@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" text-rendering="geometricPrecision" role="img" aria-label="A row in Person.csv and a cell in Papers.csv both pass through one named minting function and resolve to the same person IRI, so the two files join without a reconciliation step.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs><marker id="a4j" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#8d5a0c"/></marker>
+        <marker id="a4g" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker></defs>
+
+      <text xml:space="preserve" x="24" y="30" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">TWO FILES · NO SHARED SCHEMA · NO RECONCILIATION PASS</text>
+
+      <path d="M22.9,50.7 Q140.0,50.7 260.4,52.3 Q259.7,82.4 260.6,112.8 Q141.2,114.9 24.3,115.0 Q25.4,84.2 20.9,48.7" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text xml:space="preserve" x="36" y="70" font-family="IBM Plex Mono,monospace" font-size="9" fill="#4a626b" opacity="0.7">Person.csv — a row</text>
+      <text xml:space="preserve" x="36" y="90" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">id = 1f0c9a7e-3b2d-4e8a…</text>
+      <text xml:space="preserve" x="36" y="106" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">person.givenName = "Ada"</text>
+
+      <path d="M25.3,151.3 Q143.4,149.3 262.1,149.5 Q263.0,180.1 261.5,210.6 Q140.2,209.2 22.8,210.7 Q23.3,181.1 24.8,152.1" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text xml:space="preserve" x="36" y="168" font-family="IBM Plex Mono,monospace" font-size="9" fill="#4a626b" opacity="0.7">Papers.csv — a cell in another file</text>
+      <text xml:space="preserve" x="36" y="188" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">relation.isAuthorOf…</text>
+      <text xml:space="preserve" x="36" y="204" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">  = 1f0c9a7e…::virtual::600</text>
+
+      <path d="M264 83 L308 83 L308 126" fill="none" stroke="#8d5a0c"/>
+
+      <path d="M142.4,212.9 Q134.6,222.0 143.0,228.2" fill="none" stroke="#9c3a26" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round"/><path d="M143.0,228.0 L140.8,219.3" stroke="#9c3a26" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M143.0,228.0 L134.0,228.7" stroke="#9c3a26" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <path d="M24.0,232.0 L262.0,232.0 L262.0,284.0 L24.0,284.0 Z" fill="#f8e9e4" stroke="none"/><path d="M25.1,231.7 Q141.8,233.4 262.5,231.8 Q264.5,259.3 263.0,283.0 Q145.3,285.5 24.8,285.1 Q26.8,258.3 25.5,232.6" fill="none" stroke="#9c3a26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text xml:space="preserve" x="36" y="250" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9c3a26">spat:separator    "||"</text>
+      <text xml:space="preserve" x="36" y="264" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9c3a26">spat:stringBefore "::"</text>
+      <text x="36" y="278" font-family="IBM Plex Sans,sans-serif" font-size="9" fill="#9c3a26">the DSpace cell is not the key — the key is inside it</text>
+      <path d="M264 258 L308 258 L308 138" fill="none" stroke="#8d5a0c"/>
+      <path d="M308.1,131.7 Q322.8,138.2 334.6,131.5" fill="none" stroke="#8d5a0c" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round"/><path d="M336.0,132.0 L327.3,129.7" stroke="#8d5a0c" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M336.0,132.0 L332.3,140.2" stroke="#8d5a0c" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <text x="270" y="304" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">"1f0c9a7e…::virtual::600"  →  "1f0c9a7e…"  ·  declared, not scripted</text>
+
+      <path d="M340.0,84.0 L612.0,84.0 L612.0,180.0 L340.0,180.0 Z" fill="#f7edd9" stroke="none"/><path d="M339.6,83.8 Q477.7,84.5 611.5,85.4 Q614.4,131.6 612.9,179.3 Q478.3,181.5 339.2,179.1 Q340.7,131.7 337.3,84.8" fill="none" stroke="#8d5a0c" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="476" y="106" text-anchor="middle" font-family="Instrument Serif,serif" font-size="18" fill="#8d5a0c">one MintingFunction</text>
+      <text xml:space="preserve" x="352" y="128" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">spat:namespace     ex:</text>
+      <text xml:space="preserve" x="352" y="144" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">spat:localTemplate "_Person_{id}"</text>
+      <text x="352" y="166" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#8d5a0c">named once, referenced twice — not copied twice</text>
+
+      <path d="M614.5,131.5 Q632.8,139.9 650.4,132.0" fill="none" stroke="#0d6b57" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round"/><path d="M650.0,132.0 L641.3,129.6" stroke="#0d6b57" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M650.0,132.0 L646.2,140.1" stroke="#0d6b57" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <path d="M654.0,104.0 L936.0,104.0 L936.0,160.0 L654.0,160.0 Z" fill="#e2f0eb" stroke="none"/><path d="M655.2,104.6 Q794.8,103.4 935.7,102.7 Q937.4,132.2 935.2,161.1 Q792.2,158.5 653.9,159.8 Q653.5,133.9 655.1,105.6" fill="none" stroke="#0d6b57" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text xml:space="preserve" x="795" y="128" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">ex:_Person_1f0c9a7e-3b2d-4e8a…</text>
+      <text x="795" y="147" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#0d6b57">ONE node — the join is the IRI itself</text>
+
+      <text x="290" y="316" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">Identity is <tspan font-style="italic">computed</tspan>, so agreement is automatic. Nothing matches, scores</text>
+      <text x="290" y="334" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">or reconciles; the two files arrive at the same name for the same person.</text>
+
+      <path d="M24.7,352.1 Q479.2,350.5 937.0,350.8" fill="none" stroke="#4a626b" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="round"/>
+
+      <text xml:space="preserve" x="24" y="376" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#0d6b57">WHAT IT REPLACES</text>
+      <text x="24" y="396" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">a join key column, a match/merge step,</text>
+      <text x="24" y="412" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">a survivorship rule, a golden-record table</text>
+
+      <text xml:space="preserve" x="360" y="376" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#8d5a0c">WHY IT CANNOT DRIFT</text>
+      <text x="360" y="396" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">the template is one resource, not two strings.</text>
+      <text x="360" y="412" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">Change the namespace once and both move.</text>
+
+      <text xml:space="preserve" x="680" y="376" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#9c3a26">WHERE IT DOES NOT APPLY</text>
+      <text x="680" y="396" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">no shared key, no computed identity.</text>
+      <text x="680" y="412" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">Fuzzy matching is still fuzzy matching.</text>
+
+      <text x="24" y="444" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#8d5a0c">In one conversion of a publications catalogue, this is what makes 239 of 243 author references land on a person who already exists.</text>
+    </svg>

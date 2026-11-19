@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" text-rendering="geometricPrecision" role="img" aria-label="The rule declares a minted variable, a minting function and a template slot; the compiler reads all three, parses the template, and emits a BIND statement that appears nowhere in the rule.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs><marker id="d1" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker>
+        <marker id="d1p" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#8d5a0c"/></marker></defs>
+
+      <text xml:space="preserve" x="24" y="28" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#8d5a0c">WHAT THE RULE SAYS — THREE SEPARATE DECLARATIONS, NONE OF THEM EXECUTABLE</text>
+
+      <rect x="24" y="42" width="300" height="76" rx="4" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text xml:space="preserve" x="36" y="62" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:_Employee_1</text>
+      <text xml:space="preserve" x="36" y="78" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">  a ex:Employee , spat:SparqlVariable ;</text>
+      <text xml:space="preserve" x="36" y="94" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">  spat:variableText "?_Employee_1" ;</text>
+      <text xml:space="preserve" x="36" y="110" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">  spat:isMintedBy   :EmployeeIRI .</text>
+
+      <rect x="340" y="42" width="286" height="76" rx="4" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text xml:space="preserve" x="352" y="62" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:EmployeeIRI a spat:MintingFunction ;</text>
+      <text xml:space="preserve" x="352" y="78" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">  spat:namespace     ex: ;</text>
+      <text xml:space="preserve" x="352" y="94" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">  spat:localTemplate</text>
+      <text xml:space="preserve" x="352" y="110" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    "employee/{id}" .</text>
+
+      <rect x="642" y="42" width="294" height="76" rx="4" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text xml:space="preserve" x="654" y="62" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:_Employee_1 spat:hasSlot [</text>
+      <text xml:space="preserve" x="654" y="78" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">  spat:slotName  "id" ;</text>
+      <text xml:space="preserve" x="654" y="94" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">  spat:slotValue :_idText ] .</text>
+      <text x="654" y="110" font-family="IBM Plex Sans,sans-serif" font-size="9" fill="#8d5a0c">:_idText variableText "?idText"</text>
+
+      <text x="24" y="146" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b" opacity="0.7">Not one of these is a query, an expression, or a statement of execution. They are facts about a variable.</text>
+
+      <line x1="24" y1="166" x2="936" y2="166" stroke="#4a626b" stroke-opacity="0.18"/>
+      <text xml:space="preserve" x="24" y="192" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#005c7d">WHAT THE COMPILER DOES WITH THEM</text>
+
+      <rect x="24" y="206" width="200" height="52" rx="3" fill="none" stroke="#005c7d" stroke-opacity="0.6"/>
+      <text x="124" y="226" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#005c7d">1 · follow isMintedBy</text>
+      <text x="124" y="244" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#005c7d">namespace + localTemplate</text>
+      <line x1="226" y1="232" x2="252" y2="232" stroke="#005c7d" marker-end="url(#d1)"/>
+      <rect x="256" y="206" width="200" height="52" rx="3" fill="none" stroke="#005c7d" stroke-opacity="0.6"/>
+      <text x="356" y="226" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#005c7d">2 · parse the template</text>
+      <text xml:space="preserve" x="356" y="244" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">"employee/" + {id}</text>
+      <line x1="458" y1="232" x2="484" y2="232" stroke="#005c7d" marker-end="url(#d1)"/>
+      <rect x="488" y="206" width="200" height="52" rx="3" fill="none" stroke="#005c7d" stroke-opacity="0.6"/>
+      <text x="588" y="226" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#005c7d">3 · resolve each slot</text>
+      <text xml:space="preserve" x="588" y="244" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">{id} → :_idText → ?idText</text>
+      <line x1="690" y1="232" x2="716" y2="232" stroke="#005c7d" marker-end="url(#d1)"/>
+      <rect x="720" y="206" width="216" height="52" rx="3" fill="none" stroke="#005c7d" stroke-opacity="0.6"/>
+      <text x="828" y="226" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#005c7d">4 · check it is bound by L</text>
+      <text x="828" y="244" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#005c7d">refuse the rule if not</text>
+
+      <line x1="480" y1="266" x2="480" y2="292" stroke="#0d6b57" marker-end="url(#d1)"/>
+
+      <rect x="150" y="298" width="660" height="52" rx="4" fill="#e2f0eb" stroke="#0d6b57" stroke-width="1.5"/>
+      <text xml:space="preserve" x="480" y="322" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#0d6b57">BIND(IRI(CONCAT("http://example.org/hr/employee/", ENCODE_FOR_URI(STR(?idText))))</text>
+      <text xml:space="preserve" x="480" y="340" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#0d6b57">AS ?_Employee_1)</text>
+
+      <path d="M480 352 Q470 372 320 376" fill="none" stroke="#8d5a0c" stroke-opacity="0.4" stroke-width="1.1"/>
+      <text x="24" y="380" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#8d5a0c">every piece traced to a declaration ↗</text>
+
+      <line x1="24" y1="400" x2="936" y2="400" stroke="#4a626b" stroke-opacity="0.18"/>
+      <text xml:space="preserve" x="24" y="426" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">AND WHERE IT GOES — THE ORDER IS LOAD-BEARING</text>
+      <text xml:space="preserve" x="24" y="450" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">1  the triple patterns</text>
+      <text x="300" y="450" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">first — they are what bind ?idText</text>
+      <text xml:space="preserve" x="24" y="468" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">2  VALUES</text>
+      <text x="300" y="468" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">next — a mint may take a slot from an enumeration</text>
+      <text xml:space="preserve" x="24" y="486" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">3  BIND</text>
+      <text x="300" y="486" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#0d6b57">here — a BIND sees only what was bound earlier in its group</text>
+      <text xml:space="preserve" x="24" y="504" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">4  FILTER NOT EXISTS</text>
+      <text x="300" y="504" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">last — so a guard can ask whether the minted node already exists</text>
+    </svg>

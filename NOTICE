@@ -1,0 +1,8 @@
+SparqlPatterns
+Copyright 2026 Doug Beeson and Semantic Arts, Inc.
+
+Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0); the full
+text is in LICENSE and at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+SparqlPatterns builds on gist (https://github.com/semanticarts/gist), Semantic Arts' upper
+ontology, which is also licensed under CC BY 4.0.

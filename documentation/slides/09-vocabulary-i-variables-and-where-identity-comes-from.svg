@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" text-rendering="geometricPrecision" role="img" aria-label="spat:SparqlVariable and its subclass LiteralVariable, the minting function a variable is minted by, its template slots, and the IRI minting policy the function conforms to.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs><marker id="a7" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker></defs>
+<g transform="translate(0,-176)">
+      <text xml:space="preserve" x="24" y="202" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#8d5a0c">BAND ONE — VARIABLES, AND WHERE IDENTITY COMES FROM</text>
+
+      <rect x="24" y="218" width="200" height="88" rx="4" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text xml:space="preserve" x="124" y="238" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#8d5a0c">spat:SparqlVariable</text>
+      <text xml:space="preserve" x="36" y="257" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">variableText  "?_Person_1"</text>
+      <text xml:space="preserve" x="36" y="272" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">oneOf         a closed list</text>
+      <text x="36" y="291" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#8d5a0c">typed as its DOMAIN class too — so a</text>
+      <text x="36" y="303" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#8d5a0c">pattern is also valid instance data</text>
+
+      <rect x="24" y="316" width="200" height="46" rx="3" fill="none" stroke="#8d5a0c" stroke-opacity="0.6"/>
+      <text xml:space="preserve" x="124" y="334" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#8d5a0c">spat:LiteralVariable</text>
+      <text x="124" y="351" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#8d5a0c">a subclass · adds requiresDatatype</text>
+      <line x1="124" y1="308" x2="124" y2="314" stroke="#8d5a0c" stroke-opacity="0.6"/>
+
+      <line x1="226" y1="262" x2="262" y2="262" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#a7)"/>
+      <text xml:space="preserve" x="228" y="256" font-family="IBM Plex Mono,monospace" font-size="9" fill="#4a626b" opacity="0.7">isMintedBy</text>
+      <rect x="266" y="218" width="196" height="66" rx="4" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text xml:space="preserve" x="364" y="238" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#8d5a0c">spat:MintingFunction</text>
+      <text xml:space="preserve" x="278" y="256" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">namespace + localTemplate</text>
+      <text x="278" y="273" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#8d5a0c">named once, shared — identity is computed</text>
+
+      <line x1="226" y1="290" x2="262" y2="300" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#a7)"/>
+      <text xml:space="preserve" x="230" y="316" font-family="IBM Plex Mono,monospace" font-size="9" fill="#4a626b" opacity="0.7">hasSlot</text>
+      <rect x="266" y="296" width="196" height="52" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text xml:space="preserve" x="364" y="314" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#4a626b">spat:TemplateSlot</text>
+      <text xml:space="preserve" x="364" y="332" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#4a626b" opacity="0.7">slotName + slotValue</text>
+
+      <line x1="464" y1="250" x2="500" y2="250" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#a7)"/>
+      <text xml:space="preserve" x="466" y="244" font-family="IBM Plex Mono,monospace" font-size="9" fill="#4a626b" opacity="0.7">gist:conformsTo</text>
+      <rect x="504" y="218" width="196" height="66" rx="3" fill="none" stroke="#8d5a0c" stroke-opacity="0.6"/>
+      <text xml:space="preserve" x="602" y="238" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#8d5a0c">spat:IriMintingPolicy</text>
+      <text x="602" y="256" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#8d5a0c">case · separators · normalisation</text>
+      <text x="602" y="272" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#8d5a0c">naming conventions, as a resource</text>
+
+      <text x="724" y="238" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">Two variable mechanisms:</text>
+      <text x="724" y="257" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">an IRI-position variable is an</text>
+      <text x="724" y="272" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">individual, matched by identity;</text>
+      <text x="724" y="291" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">a literal-position one is written</text>
+      <text xml:space="preserve" x="724" y="306" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">"?x"^^spat:var</text>
+      <text x="724" y="322" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">where a value would sit — which</text>
+      <text x="724" y="337" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">is what keeps a pattern legal RDF.</text>
+      </g>
+    </svg>

@@ -1,0 +1,40 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#> 
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+PREFIX xml: <http://www.w3.org/XML/1998/namespace> 
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> 
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> 
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> 
+PREFIX gist: <https://w3id.org/semanticarts/ns/ontology/gist/> 
+PREFIX spat: <https://w3id.org/sparqlpatterns/ns/> 
+
+SELECT ?subj_iri ?pred ?obj
+{
+    ?subj_iri a spat:SparqlVariable ;
+        ?pred ?__o .
+    
+# Obj is a variable Literal
+    OPTIONAL {
+        FILTER(ISLITERAL(?__o) && DATATYPE(?__o) = spat:var)
+        BIND(STR(?__o) AS ?obj) .
+    }
+
+# Obj is a fixed Literal
+    OPTIONAL {
+        FILTER(ISLITERAL(?__o) && DATATYPE(?__o) != spat:var)
+        BIND(?__o AS ?obj) .
+    }
+
+    # Obj is a variable IRI
+    OPTIONAL {
+        FILTER(ISIRI(?__o))
+        FILTER EXISTS { ?__o a spat:SparqlVariable }
+        ?__o spat:variableText ?obj .
+    }
+# Obj is a fixed IRI
+    OPTIONAL {
+        FILTER(ISIRI(?__o))
+        FILTER NOT EXISTS { ?__o a spat:SparqlVariable }
+        BIND(?__o AS ?obj)
+    }
+
+}

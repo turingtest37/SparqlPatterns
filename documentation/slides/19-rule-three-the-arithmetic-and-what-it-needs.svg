@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="614" viewBox="0 0 960 614" text-rendering="geometricPrecision" role="img" aria-label="The complete TriG of a consolidating rule, with the proposed spat:aggregate declaration outlined, its two pattern graphs, and the grouped subquery and BIND the compiler would emit from them.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs>
+      <marker id="g1" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto"><polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker>
+      <marker id="g1a" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto"><polygon points="0,0 10,4 0,8" fill="#005c7d"/></marker>
+      </defs>
+      <text xml:space="preserve" x="24" y="28" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">THE THIRD RULE — AND THE ONE TERM IT NEEDS THAT DOES NOT EXIST YET</text>
+      <rect x="24" y="42" width="566" height="546" rx="3" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text xml:space="preserve" x="36" y="62" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c" opacity="0.5"># runs ONCE, after rules one and two have closed the structure</text>
+      <text xml:space="preserve" x="36" y="78" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:ConsolidateBalances</text>
+      <text xml:space="preserve" x="36" y="94" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    a spat:Rule ;</text>
+      <text xml:space="preserve" x="36" y="110" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:rewriteMode         spat:Construct ;</text>
+      <text xml:space="preserve" x="36" y="126" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:strategy            spat:Once ;</text>
+      <text xml:space="preserve" x="36" y="142" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:hasMatchPattern     :ConsolidateBalances_L ;</text>
+      <text xml:space="preserve" x="36" y="158" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:hasConstructPattern :ConsolidateBalances_R .</text>
+      <text xml:space="preserve" x="36" y="190" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d"># PROPOSED — the sum, declared on the variable that receives it</text>
+      <text xml:space="preserve" x="36" y="206" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">:_total</text>
+      <text xml:space="preserve" x="36" y="222" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">    a spat:LiteralVariable , spat:SparqlVariable ;</text>
+      <text xml:space="preserve" x="36" y="238" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">    spat:variableText     "?total" ;</text>
+      <text xml:space="preserve" x="36" y="254" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">    spat:requiresDatatype xsd:decimal ;</text>
+      <text xml:space="preserve" x="36" y="270" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">    spat:aggregate [ a spat:Aggregation ;</text>
+      <text xml:space="preserve" x="36" y="286" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">        spat:aggregateFunction spat:Sum ;</text>
+      <text xml:space="preserve" x="36" y="302" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">        spat:aggregateOver     :_lineAmount ;</text>
+      <text xml:space="preserve" x="36" y="318" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">        spat:groupBy           :_Roll ] .</text>
+      <text xml:space="preserve" x="36" y="350" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c" opacity="0.5"># only US dollars, and oneOf in its CONSTRAINING reading</text>
+      <text xml:space="preserve" x="36" y="366" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:_Unit  a gist:UnitOfMeasure , spat:SparqlVariable ;</text>
+      <text xml:space="preserve" x="36" y="382" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:variableText "?_Unit" ;</text>
+      <text xml:space="preserve" x="36" y="398" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:oneOf ( gistd:_UnitOfMeasure_US_Dollar ) .</text>
+      <text xml:space="preserve" x="36" y="430" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c" opacity="0.5"># the result is a Magnitude, so it is minted like any other node</text>
+      <text xml:space="preserve" x="36" y="446" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:MagnitudeIRI  a spat:MintingFunction ;</text>
+      <text xml:space="preserve" x="36" y="462" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:namespace     acct: ;</text>
+      <text xml:space="preserve" x="36" y="478" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:localTemplate "_Magnitude_monetary_value:{value}:US_Dollar" .</text>
+      <text xml:space="preserve" x="36" y="510" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:_RollUp  a gist:Magnitude , spat:SparqlVariable ;</text>
+      <text xml:space="preserve" x="36" y="526" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:variableText "?_RollUp" ;</text>
+      <text xml:space="preserve" x="36" y="542" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:isMintedBy   :MagnitudeIRI ;</text>
+      <text xml:space="preserve" x="36" y="558" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:hasSlot [ a spat:TemplateSlot ;</text>
+      <text xml:space="preserve" x="36" y="574" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">        spat:slotName "value" ; spat:slotValue :_total ] .</text>
+      <rect x="28" y="178" width="558" height="146" rx="3" fill="none" stroke="#005c7d" stroke-width="1.4"/>
+      <rect x="620" y="42" width="316" height="230" rx="3" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text xml:space="preserve" x="632" y="62" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">:ConsolidateBalances_L {</text>
+      <text xml:space="preserve" x="632" y="76" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">    :_Reg  gist:contributesTo   :_Roll .</text>
+      <text xml:space="preserve" x="632" y="90" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">    :_Line gist:isMemberOf      :_Reg ;</text>
+      <text xml:space="preserve" x="632" y="104" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">           gist:hasDebitValue   :_Amt .</text>
+      <text xml:space="preserve" x="632" y="118" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">    :_Amt  gist:hasUnitOfMeasure :_Unit ;</text>
+      <text xml:space="preserve" x="632" y="132" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">           gist:numericValue "?lineAmount"^^spat:var .</text>
+      <text xml:space="preserve" x="632" y="146" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">}</text>
+      <text xml:space="preserve" x="632" y="174" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">:ConsolidateBalances_R {</text>
+      <text xml:space="preserve" x="632" y="188" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">    :_Roll   gist:hasMagnitude :_RollUp .</text>
+      <text xml:space="preserve" x="632" y="202" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">    :_RollUp gist:numericValue "?total"^^spat:var ;</text>
+      <text xml:space="preserve" x="632" y="216" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">        gist:hasAspect  gistd:_Aspect_monetary_value ;</text>
+      <text xml:space="preserve" x="632" y="230" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">        gist:hasUnitOfMeasure</text>
+      <text xml:space="preserve" x="632" y="244" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">            gistd:_UnitOfMeasure_US_Dollar .</text>
+      <text xml:space="preserve" x="632" y="258" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">}</text>
+      <text xml:space="preserve" x="620" y="294" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">WHAT THE COMPILER EMITS</text>
+      <rect x="620" y="302" width="316" height="174" rx="3" fill="#e9f0f2" stroke="#005c7d" stroke-width="1.5"/>
+      <text xml:space="preserve" x="632" y="322" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">{ SELECT ?_Roll (SUM(?lineAmount) AS ?total)</text>
+      <text xml:space="preserve" x="632" y="336" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">  WHERE {</text>
+      <text xml:space="preserve" x="632" y="350" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">    ?_Reg  gist:contributesTo ?_Roll .</text>
+      <text xml:space="preserve" x="632" y="364" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">    ?_Line gist:isMemberOf ?_Reg ;</text>
+      <text xml:space="preserve" x="632" y="378" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">           gist:hasDebitValue ?_Amt .</text>
+      <text xml:space="preserve" x="632" y="392" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">    ?_Amt  gist:numericValue ?lineAmount .</text>
+      <text xml:space="preserve" x="632" y="406" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">  } GROUP BY ?_Roll }</text>
+      <text xml:space="preserve" x="632" y="434" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">BIND(IRI(CONCAT("…_Magnitude_monetary_value:",</text>
+      <text xml:space="preserve" x="632" y="448" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">  ENCODE_FOR_URI(STR(?total)),</text>
+      <text xml:space="preserve" x="632" y="462" font-family="IBM Plex Mono,monospace" font-size="9" fill="#005c7d">  ":US_Dollar")) AS ?_RollUp)</text>
+    </svg>

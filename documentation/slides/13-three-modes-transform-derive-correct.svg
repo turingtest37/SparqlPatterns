@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" text-rendering="geometricPrecision" role="img" aria-label="The three rewrite modes and what each does to an existing graph: Construct leaves it untouched and produces a new graph, Assert only ever adds to it, and Rewrite removes and adds in place.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs>
+        <marker id="a6" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+          <polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker>
+        <marker id="a6d" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+          <polygon points="0,0 10,4 0,8" fill="#0d6b57"/></marker>
+      </defs>
+
+      <text xml:space="preserve" x="24" y="30" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">THE MODE IS STATED ON THE RULE, NEVER INFERRED FROM WHAT THE PATTERNS HAPPEN TO SHARE</text>
+      <line x1="24" y1="42" x2="936" y2="42" stroke="#4a626b" stroke-opacity="0.18"/>
+      <line x1="324" y1="52" x2="324" y2="352" stroke="#4a626b" stroke-opacity="0.18"/>
+      <line x1="636" y1="52" x2="636" y2="352" stroke="#4a626b" stroke-opacity="0.18"/>
+
+      <!-- Construct -->
+      <text xml:space="preserve" x="24" y="76" font-family="IBM Plex Mono,monospace" font-size="11" fill="#005c7d">spat:Construct</text>
+      <text x="24" y="112" font-family="Instrument Serif,serif" font-size="30" fill="#10262e">transform</text>
+      <text xml:space="preserve" x="24" y="136" font-family="IBM Plex Mono,monospace" font-size="12" fill="#4a626b">f(G)</text>
+      <text x="24" y="158" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">The result is the construct pattern</text>
+      <text x="24" y="175" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">alone. A pure function, so it</text>
+      <text x="24" y="192" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">composes: f∘g.</text>
+      <rect x="24" y="212" width="86" height="66" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.6"/>
+      <text xml:space="preserve" x="67" y="250" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="#4a626b">G</text>
+      <line x1="116" y1="245" x2="152" y2="245" stroke="#0d6b57" marker-end="url(#a6d)"/>
+      <rect x="156" y="212" width="86" height="66" rx="3" fill="#e2f0eb" stroke="#0d6b57"/>
+      <text xml:space="preserve" x="199" y="250" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="#0d6b57">f(G)</text>
+      <text x="24" y="300" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">G is untouched. The answer is</text>
+      <text x="24" y="316" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">a new graph, which need share</text>
+      <text x="24" y="332" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">no vocabulary with the old one.</text>
+
+      <!-- Assert -->
+      <text xml:space="preserve" x="348" y="76" font-family="IBM Plex Mono,monospace" font-size="11" fill="#005c7d">spat:Assert</text>
+      <text x="348" y="112" font-family="Instrument Serif,serif" font-size="30" fill="#10262e">derive</text>
+      <text xml:space="preserve" x="348" y="136" font-family="IBM Plex Mono,monospace" font-size="12" fill="#4a626b">G ∪ f(G), to a fixpoint</text>
+      <text x="348" y="158" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">The rule is an inference rule.</text>
+      <text x="348" y="175" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">Apply it until it derives</text>
+      <text x="348" y="192" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">nothing new.</text>
+      <rect x="348" y="212" width="150" height="66" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.6"/>
+      <rect x="348" y="252" width="150" height="26" rx="0" fill="#e2f0eb" stroke="none"/>
+      <line x1="348" y1="252" x2="498" y2="252" stroke="#0d6b57" stroke-dasharray="3 3"/>
+      <text xml:space="preserve" x="423" y="240" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="#4a626b">G</text>
+      <text xml:space="preserve" x="423" y="270" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#0d6b57">+ f(G)</text>
+      <path d="M516 228 a22 22 0 1 1 -6 30" fill="none" stroke="#0d6b57" marker-end="url(#a6d)"/>
+      <text x="530" y="270" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#0d6b57">again</text>
+      <text x="348" y="300" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">G only ever grows. Monotone,</text>
+      <text x="348" y="316" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">so nothing you already had</text>
+      <text x="348" y="332" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">can stop being true.</text>
+
+      <!-- Rewrite -->
+      <text xml:space="preserve" x="660" y="76" font-family="IBM Plex Mono,monospace" font-size="11" fill="#005c7d">spat:Rewrite</text>
+      <text x="660" y="112" font-family="Instrument Serif,serif" font-size="30" fill="#10262e">correct</text>
+      <text xml:space="preserve" x="660" y="136" font-family="IBM Plex Mono,monospace" font-size="12" fill="#4a626b">delete L∖I, insert R∖I</text>
+      <text x="660" y="158" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">An edit in place: retire a</text>
+      <text x="660" y="175" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">listing, fix a misclassification,</text>
+      <text x="660" y="192" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">move a state forward.</text>
+      <rect x="660" y="212" width="150" height="66" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.6"/>
+      <rect x="660" y="212" width="150" height="24" fill="#f8e9e4" stroke="none"/>
+      <line x1="660" y1="236" x2="810" y2="236" stroke="#9c3a26" stroke-dasharray="3 3"/>
+      <line x1="668" y1="224" x2="802" y2="224" stroke="#9c3a26"/>
+      <text xml:space="preserve" x="735" y="228" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">L ∖ I  removed</text>
+      <rect x="660" y="256" width="150" height="22" fill="#e2f0eb" stroke="none"/>
+      <line x1="660" y1="256" x2="810" y2="256" stroke="#0d6b57" stroke-dasharray="3 3"/>
+      <text xml:space="preserve" x="735" y="271" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">R ∖ I  added</text>
+      <text xml:space="preserve" x="735" y="250" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">I  kept</text>
+      <text x="660" y="300" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#9c3a26">The only mode that takes facts</text>
+      <text x="660" y="316" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#9c3a26">away — and so the only one that</text>
+      <text x="660" y="332" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#9c3a26">needs an exact undo.</text>
+
+      <line x1="24" y1="366" x2="936" y2="366" stroke="#4a626b" stroke-opacity="0.18"/>
+      <rect x="24" y="380" width="440" height="60" rx="3" fill="#f7edd9" stroke="#8d5a0c"/>
+      <text x="36" y="400" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#8d5a0c">Construct and Assert compile to the SAME SPARQL.</text>
+      <text x="36" y="418" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#8d5a0c">The difference is the driver — whether the result is the answer,</text>
+      <text x="36" y="433" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#8d5a0c">or is folded back in and the rule applied again.</text>
+
+      <rect x="480" y="380" width="456" height="60" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text x="492" y="400" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">How OFTEN is a separate question.</text>
+      <text x="492" y="418" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">The mode says what happens to the graph; the strategy —</text>
+      <text xml:space="preserve" x="492" y="433" font-family="IBM Plex Mono,monospace" font-size="11" fill="#005c7d">Once · ToFixpoint</text>
+      <text x="604" y="433" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">— says how many times. Two axes, not one.</text>
+    </svg>

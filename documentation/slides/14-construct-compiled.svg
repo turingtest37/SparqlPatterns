@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="444" viewBox="0 0 960 444" text-rendering="geometricPrecision" role="img" aria-label="The spat:Construct rule on the left and the SPARQL it compiles to on the right, with what the driver does underneath.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <text xml:space="preserve" x="24" y="28" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#005c7d">SRUL:CONSTRUCT</text>
+      <text xml:space="preserve" x="24" y="52" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.5">WHAT YOU WRITE</text>
+      <text xml:space="preserve" x="500" y="52" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.5">WHAT THE COMPILER EMITS — NOBODY TYPES THIS</text>
+      <rect x="24" y="62" width="440" height="168" rx="4" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text xml:space="preserve" x="36" y="82" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:ReportBonds a spat:Rule ;</text>
+      <text xml:space="preserve" x="36" y="100" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:rewriteMode spat:Construct ;</text>
+      <text xml:space="preserve" x="36" y="116" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:strategy    spat:Once .</text>
+      <text xml:space="preserve" x="36" y="148" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">L  :_Sec a mg:Bond ;</text>
+      <text xml:space="preserve" x="36" y="164" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">       mgx:ticker "?t"^^spat:var .</text>
+      <text xml:space="preserve" x="36" y="196" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">R  :_Sec a rpt:ReportedInstrument ;</text>
+      <text xml:space="preserve" x="36" y="212" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">       rpt:symbol "?t"^^spat:var .</text>
+      <rect x="500" y="62" width="436" height="168" rx="4" fill="#e9f0f2" stroke="#005c7d" stroke-width="1.5"/>
+      <text xml:space="preserve" x="512" y="82" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">CONSTRUCT {</text>
+      <text xml:space="preserve" x="512" y="100" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">  ?_Sec a rpt:ReportedInstrument .</text>
+      <text xml:space="preserve" x="512" y="116" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">  ?_Sec rpt:symbol ?t .</text>
+      <text xml:space="preserve" x="512" y="132" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">}</text>
+      <text xml:space="preserve" x="512" y="148" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">FROM &lt;urn:book:A&gt;</text>
+      <text xml:space="preserve" x="512" y="164" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">WHERE {</text>
+      <text xml:space="preserve" x="512" y="180" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">  ?_Sec a mg:Bond .</text>
+      <text xml:space="preserve" x="512" y="196" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">  ?_Sec mgx:ticker ?t .</text>
+      <text xml:space="preserve" x="512" y="212" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">}</text>
+      <line x1="24" y1="246" x2="936" y2="246" stroke="#4a626b" stroke-opacity="0.18"/>
+      <text xml:space="preserve" x="24" y="272" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">the driver</text>
+      <text x="150" y="272" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">runs it once and hands you the result graph</text>
+      <text xml:space="preserve" x="24" y="294" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">your data</text>
+      <text x="150" y="294" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">unchanged — nothing is written back</text>
+      <text xml:space="preserve" x="24" y="316" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">composes</text>
+      <text x="150" y="316" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">f∘g: the output of one is the input of the next</text>
+      <text xml:space="preserve" x="24" y="338" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">used for</text>
+      <text x="150" y="338" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">migration, reporting, publishing a view in another vocabulary</text>
+    </svg>

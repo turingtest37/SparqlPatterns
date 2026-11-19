@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" text-rendering="geometricPrecision" role="img" aria-label="A pattern determines a single hom-set; matching, constructing and validating are three views of it. Each rewrite mode selects a different established theory, and each theory answers a different question about correctness.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs>
+        <marker id="a5" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+          <polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker>
+      </defs>
+
+      <rect x="24" y="52" width="212" height="76" rx="4" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text x="130" y="82" text-anchor="middle" font-family="Instrument Serif,serif" font-size="20" fill="#8d5a0c">a pattern P</text>
+      <text xml:space="preserve" x="130" y="104" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#8d5a0c">determines Hom(P, G)</text>
+      <text x="130" y="120" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#8d5a0c">one mathematical object</text>
+      <text x="24" y="36" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b" opacity="0.7">RDF entailment is already defined as graph homomorphism — that is the seed.</text>
+
+      <path d="M238 76 L276 76 L276 44 L312 44" fill="none" stroke="#4a626b" stroke-opacity="0.6" marker-end="url(#a5)"/>
+      <path d="M238 90 L312 90" fill="none" stroke="#4a626b" stroke-opacity="0.6" marker-end="url(#a5)"/>
+      <path d="M238 104 L276 104 L276 136 L312 136" fill="none" stroke="#4a626b" stroke-opacity="0.6" marker-end="url(#a5)"/>
+
+      <text xml:space="preserve" x="316" y="24" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">its elements</text>
+      <rect x="316" y="30" width="230" height="30" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text x="328" y="50" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">MATCH — the solutions</text>
+      <text xml:space="preserve" x="316" y="70" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">its image</text>
+      <rect x="316" y="76" width="230" height="30" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text x="328" y="96" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">CONSTRUCT — σ(P)</text>
+      <text xml:space="preserve" x="316" y="116" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">its non-emptiness</text>
+      <rect x="316" y="122" width="230" height="30" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text x="328" y="142" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">VALIDATE — does it hold?</text>
+
+      <text x="580" y="60" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">Three artifacts a project</text>
+      <text x="580" y="78" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">normally writes and maintains</text>
+      <text x="580" y="96" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">three times, drifting apart.</text>
+      <text x="580" y="124" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#8d5a0c">Here they are one thing,</text>
+      <text x="580" y="142" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#8d5a0c">so they cannot disagree.</text>
+
+      <line x1="24" y1="186" x2="936" y2="186" stroke="#4a626b" stroke-opacity="0.18"/>
+      <text xml:space="preserve" x="24" y="212" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">THE MODE SELECTS THE THEORY — AND THE THEORY ANSWERS A DIFFERENT QUESTION</text>
+
+      <text xml:space="preserve" x="24" y="242" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.5">MODE</text>
+      <text xml:space="preserve" x="188" y="242" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.5">MEANS</text>
+      <text xml:space="preserve" x="392" y="242" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.5">ESTABLISHED THEORY</text>
+      <text xml:space="preserve" x="640" y="242" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.5">WHICH BUYS YOU</text>
+      <line x1="24" y1="250" x2="936" y2="250" stroke="#4a626b" stroke-opacity="0.4"/>
+
+      <text xml:space="preserve" x="24" y="274" font-family="IBM Plex Mono,monospace" font-size="11" fill="#005c7d">Construct</text>
+      <text x="188" y="274" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">f(G) — a pure function</text>
+      <text x="392" y="274" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">data exchange · tgds</text>
+      <text x="640" y="274" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">a canonical answer; composition f∘g</text>
+      <line x1="24" y1="286" x2="936" y2="286" stroke="#4a626b" stroke-opacity="0.18"/>
+
+      <text xml:space="preserve" x="24" y="310" font-family="IBM Plex Mono,monospace" font-size="11" fill="#005c7d">Assert</text>
+      <text x="188" y="310" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">G ∪ f(G), to a fixpoint</text>
+      <text x="392" y="310" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">the chase · Datalog±</text>
+      <text x="640" y="310" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">termination, by weak acyclicity</text>
+      <line x1="24" y1="322" x2="936" y2="322" stroke="#4a626b" stroke-opacity="0.18"/>
+
+      <text xml:space="preserve" x="24" y="346" font-family="IBM Plex Mono,monospace" font-size="11" fill="#005c7d">Rewrite</text>
+      <text x="188" y="346" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">delete L∖I, insert R∖I</text>
+      <text x="392" y="346" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">algebraic graph rewriting</text>
+      <text x="640" y="346" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">confluence, by critical pairs</text>
+      <line x1="24" y1="358" x2="936" y2="358" stroke="#4a626b" stroke-opacity="0.4"/>
+
+            <text x="24" y="392" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">One of these guarantees is cheap enough to change how a rule set is operated, and it gets the next slide.</text>
+    </svg>

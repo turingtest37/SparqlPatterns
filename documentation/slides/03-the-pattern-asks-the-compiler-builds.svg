@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" text-rendering="geometricPrecision" role="img" aria-label="The pattern drives two things at once: it generates the question sheet the model fills in, and it is compiled into the script that turns those answers into RDF. The model returns only a table of bindings.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs><marker id="b3" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker>
+        <marker id="b3p" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#8d5a0c"/></marker>
+        <marker id="b3d" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#0d6b57"/></marker></defs>
+
+      <path d="M330.0,24.0 L630.0,24.0 L630.0,96.0 L330.0,96.0 Z" fill="#f7edd9" stroke="none"/><path d="M331.2,24.1 Q481.8,24.2 631.4,25.5 Q631.2,60.5 628.5,96.5 Q478.9,98.4 331.1,95.6 Q330.4,60.3 331.8,26.2" fill="none" stroke="#8d5a0c" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="480" y="50" text-anchor="middle" font-family="Instrument Serif,serif" font-size="20" fill="#8d5a0c">the pattern</text>
+      <text xml:space="preserve" x="480" y="70" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">variables · types · oneOf · MintingFunction</text>
+      <text x="480" y="87" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#8d5a0c">authored once, by someone who knows the domain</text>
+
+      <path d="M330 60 L250 60 L250 128" fill="none" stroke="#8d5a0c" marker-end="url(#b3p)"/>
+      <text xml:space="preserve" x="150" y="52" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">DRIVES ONE</text>
+      <path d="M630 60 L730 60 L730 250" fill="none" stroke="#8d5a0c" marker-end="url(#b3p)"/>
+      <text xml:space="preserve" x="742" y="52" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">DRIVES TWO</text>
+
+      <path d="M24.2,133.4 Q248.5,134.4 474.5,133.7 Q472.9,187.9 475.2,246.4 Q249.0,245.4 22.5,244.9 Q23.1,187.2 26.3,131.6" fill="none" stroke="#8d5a0c" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="154" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#8d5a0c">the question sheet the model is given</text>
+      <text xml:space="preserve" x="36" y="178" font-family="IBM Plex Mono,monospace" font-size="9" fill="#4a626b">?studyTitle    a string                       — from the title page</text>
+      <text xml:space="preserve" x="36" y="194" font-family="IBM Plex Mono,monospace" font-size="9" fill="#4a626b">?phase         one of { I, II, III, IV }      — oneOf, a closed list</text>
+      <text xml:space="preserve" x="36" y="210" font-family="IBM Plex Mono,monospace" font-size="9" fill="#4a626b">?objectiveType one of { primary, secondary }  — oneOf, a closed list</text>
+      <text xml:space="preserve" x="36" y="226" font-family="IBM Plex Mono,monospace" font-size="9" fill="#4a626b">?protocolId    a string                       — keys the study IRI</text>
+      <text x="36" y="242" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#8d5a0c">generated from the pattern — not written by hand, and never out of date</text>
+
+      <path d="M25.0,29.6 Q80.8,29.2 136.2,31.2 Q135.3,54.4 135.8,75.7 Q80.6,72.3 23.3,72.9 Q23.8,53.3 24.8,31.0" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="80" y="57" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">the document</text>
+      <path d="M80 78 L80 188 L20 188" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <path d="M20 188 L20 300 L60 300" fill="none" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#b3)"/>
+
+      <path d="M63.8,271.6 Q141.1,270.2 214.6,272.4 Q217.3,303.0 215.5,329.3 Q141.6,328.6 63.4,329.4 Q62.8,301.3 62.0,269.4" fill="none" stroke="#4a626b" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="139" y="296" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">the model reads</text>
+      <text x="139" y="314" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">and answers</text>
+      <path d="M250 246 L250 300 L216 300" fill="none" stroke="#8d5a0c" marker-end="url(#b3p)"/>
+      <path d="M214.5,300.5 Q216.0,299.8 215.5,300.4" fill="none" stroke="none" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M138.8,329.3 Q131.0,339.6 139.8,353.0" fill="none" stroke="#0d6b57" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round"/><path d="M139.0,352.0 L140.1,343.1" stroke="#0d6b57" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M139.0,352.0 L130.4,349.4" stroke="#0d6b57" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+
+      <text xml:space="preserve" x="24" y="372" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1" fill="#0d6b57">σ — WHAT COMES BACK, AND ALL THAT COMES BACK</text>
+      <path d="M24.0,380.0 L464.0,380.0 L464.0,452.0 L24.0,452.0 Z" fill="#e2f0eb" stroke="none"/><path d="M23.8,380.7 Q243.4,380.5 465.0,381.5 Q463.7,417.2 463.1,453.4 Q241.2,452.9 23.9,452.2 Q24.2,417.3 21.8,381.5" fill="none" stroke="#0d6b57" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M23.8,399.5 Q243.0,396.6 463.3,397.7" fill="none" stroke="#0d6b57" stroke-opacity="0.4" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M180.1,380.1 Q180.4,418.3 178.5,451.3" fill="none" stroke="#0d6b57" stroke-opacity="0.4" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M331.4,380.8 Q330.2,418.1 331.5,451.6" fill="none" stroke="#0d6b57" stroke-opacity="0.4" stroke-width="1.2" stroke-linecap="round"/>
+      <text xml:space="preserve" x="34" y="393" font-family="IBM Plex Mono,monospace" font-size="9" fill="#0d6b57">VARIABLE</text>
+      <text xml:space="preserve" x="190" y="393" font-family="IBM Plex Mono,monospace" font-size="9" fill="#0d6b57">VALUE</text>
+      <text xml:space="preserve" x="340" y="393" font-family="IBM Plex Mono,monospace" font-size="9" fill="#0d6b57">FROM</text>
+      <text xml:space="preserve" x="34" y="414" font-family="IBM Plex Mono,monospace" font-size="9" fill="#0d6b57">?protocolId</text>
+      <text xml:space="preserve" x="190" y="414" font-family="IBM Plex Mono,monospace" font-size="9" fill="#0d6b57">"EXA101C301"</text>
+      <text x="340" y="414" font-family="IBM Plex Sans,sans-serif" font-size="9" fill="#0d6b57">title page</text>
+      <text xml:space="preserve" x="34" y="431" font-family="IBM Plex Mono,monospace" font-size="9" fill="#0d6b57">?studyTitle</text>
+      <text xml:space="preserve" x="190" y="431" font-family="IBM Plex Mono,monospace" font-size="9" fill="#0d6b57">"demoSTUDY"</text>
+      <text x="340" y="431" font-family="IBM Plex Sans,sans-serif" font-size="9" fill="#0d6b57">title page</text>
+      <text xml:space="preserve" x="34" y="448" font-family="IBM Plex Mono,monospace" font-size="9" fill="#0d6b57">?phase</text>
+      <text xml:space="preserve" x="190" y="448" font-family="IBM Plex Mono,monospace" font-size="9" fill="#0d6b57">III</text>
+      <text x="340" y="448" font-family="IBM Plex Sans,sans-serif" font-size="9" fill="#0d6b57">§8, picked from list</text>
+
+      <path d="M620.0,256.0 L936.0,256.0 L936.0,384.0 L620.0,384.0 Z" fill="#f7edd9" stroke="none"/><path d="M618.7,254.5 Q775.0,257.0 934.9,254.9 Q934.1,317.2 936.8,384.0 Q777.2,384.6 619.8,382.5 Q620.2,320.8 616.6,253.5" fill="none" stroke="#8d5a0c" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="778" y="278" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#8d5a0c">the compiled generator</text>
+      <text xml:space="preserve" x="632" y="300" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">mint  mock3:_Study_{protocolId}</text>
+      <text xml:space="preserve" x="632" y="316" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">emit  ?study a mocko:Study ;</text>
+      <text xml:space="preserve" x="632" y="330" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">        skos:prefLabel ?studyTitle ;</text>
+      <text xml:space="preserve" x="632" y="344" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">        gist:isCategorizedBy ?phase .</text>
+      <text x="632" y="366" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#8d5a0c">compiled from the same pattern — so the questions</text>
+      <text x="632" y="378" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#8d5a0c">and the template cannot disagree</text>
+
+      <path d="M466.8,417.1 Q533.9,421.7 598.8,417.2" fill="none" stroke="#0d6b57" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round"/><path d="M600.0,416.0 L592.6,410.8" stroke="#0d6b57" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M600.0,416.0 L593.6,422.4" stroke="#0d6b57" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <text x="533" y="408" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#0d6b57">σ feeds in</text>
+      <path d="M778 388 L778 404 L620 404 L620 416" fill="none" stroke="#8d5a0c" stroke-opacity="0.6"/>
+
+      <path d="M620.0,404.0 L936.0,404.0 L936.0,452.0 L620.0,452.0 Z" fill="#e2f0eb" stroke="none"/><path d="M619.9,402.7 Q780.0,403.7 935.7,403.1 Q933.6,428.3 936.2,453.3 Q776.3,451.9 621.0,453.5 Q618.9,428.6 619.7,403.5" fill="none" stroke="#0d6b57" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text xml:space="preserve" x="778" y="424" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">mock3:_Study_EXA101C301 a mocko:Study …</text>
+      <text x="778" y="441" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#0d6b57">RDF — every IRI computed, none typed</text>
+
+      <text x="500" y="140" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">The model never sees an IRI,</text>
+      <text x="500" y="158" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">a namespace or an axiom.</text>
+      <text x="500" y="182" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">The axioms hold because the</text>
+      <text x="500" y="198" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">PATTERN satisfies them — checked</text>
+      <text x="500" y="214" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">once, when it was authored,</text>
+      <text x="500" y="230" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">not re-argued per document.</text>
+    </svg>

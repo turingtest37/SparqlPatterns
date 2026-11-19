@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" text-rendering="geometricPrecision" role="img" aria-label="A oneOf list compiles to a SPARQL VALUES clause in both readings. When the match pattern also binds the variable the clause is a join and constrains; when the variable appears only in the construct pattern the clause multiplies solutions and generates.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs><marker id="g1" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker></defs>
+
+      <rect x="330" y="24" width="300" height="72" rx="4" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text xml:space="preserve" x="480" y="46" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#8d5a0c">:_Reg a spat:SparqlVariable ;</text>
+      <text xml:space="preserve" x="480" y="64" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#8d5a0c">  spat:oneOf ( "EU" "US" "JP" ) .</text>
+      <text x="480" y="86" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#8d5a0c">one declaration · one compiled clause · two meanings</text>
+
+      <line x1="480" y1="98" x2="480" y2="122" stroke="#8d5a0c" marker-end="url(#g1)"/>
+      <rect x="366" y="126" width="228" height="34" rx="3" fill="#e9f0f2" stroke="#005c7d"/>
+      <text xml:space="preserve" x="480" y="148" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#005c7d">VALUES ?_Reg { "EU" "JP" "US" }</text>
+
+      <path d="M366 143 L280 143 L280 190" fill="none" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#g1)"/>
+      <path d="M594 143 L680 143 L680 190" fill="none" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#g1)"/>
+
+      <text xml:space="preserve" x="24" y="212" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">READING ONE — L ALSO BINDS IT</text>
+      <rect x="24" y="224" width="440" height="122" rx="4" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text xml:space="preserve" x="36" y="244" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">L  :_W a ex:Widget ;</text>
+      <text xml:space="preserve" x="36" y="262" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">       ex:region :_Reg .        ← bound here</text>
+      <text x="36" y="286" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">The VALUES clause is a <tspan font-style="italic">join</tspan>. It meets an existing</text>
+      <text x="36" y="303" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">binding and throws away the rows that do not match.</text>
+      <text x="36" y="328" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#005c7d">It CONSTRAINS · 90 widgets in → maybe 40 out</text>
+
+      <text xml:space="preserve" x="500" y="212" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">READING TWO — ONLY R MENTIONS IT</text>
+      <rect x="500" y="224" width="436" height="122" rx="4" fill="none" stroke="#0d6b57" stroke-opacity="0.6"/>
+      <text xml:space="preserve" x="512" y="244" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">L  :_W a ex:Widget .</text>
+      <text xml:space="preserve" x="512" y="262" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">R  :_Check ex:regulation :_Reg .  ← used here only</text>
+      <text x="512" y="286" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">Nothing else binds it, so the clause is the only source</text>
+      <text x="512" y="303" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">of rows. Each match is multiplied by all three values.</text>
+      <text x="512" y="328" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">It GENERATES · 30 widgets in → 90 checks out</text>
+
+      <line x1="24" y1="374" x2="936" y2="374" stroke="#4a626b" stroke-opacity="0.18"/>
+      <text x="24" y="400" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">The generating reading is a small piece of mathematics doing real work: one match, instantiated once per value, is a</text>
+      <text x="24" y="418" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b"><tspan font-style="italic">disjoint union</tspan> — every widget crossed with every regulation it must be checked against, from one declaration.</text>
+      <text x="24" y="446" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#8d5a0c">And a third use, off the page: in the extraction flow of slide 03, <tspan font-family="IBM Plex Mono,monospace" font-size="11">oneOf</tspan> is the closed list the model chooses from —</text>
+      <text x="24" y="462" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#8d5a0c">which turns "recall the right taxonomy IRI" into "pick one of three", and removes the largest error class there is.</text>
+    </svg>

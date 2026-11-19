@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" text-rendering="geometricPrecision" role="img" aria-label="CSV files pass through Facade-X to become a generic graph of rows and columns; source maps in the pattern name the columns and describe the cleaning pipeline; the whole compiles to one SPARQL CONSTRUCT.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs><marker id="a3" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker>
+        <marker id="a3p" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#8d5a0c"/></marker></defs>
+
+      <text xml:space="preserve" x="24" y="28" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">STEP ONE — THE FILE BECOMES A GRAPH, MECHANICALLY, WITH NO MODELLING AT ALL</text>
+
+      <path d="M24.3,44.7 Q96.2,45.5 165.0,43.5 Q164.1,64.2 163.8,80.6 Q93.0,78.8 22.5,79.5 Q21.2,60.0 26.0,43.5" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text xml:space="preserve" x="94" y="60" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#4a626b">Person.csv</text>
+      <text x="94" y="73" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#4a626b" opacity="0.7">1,211 rows · 55 cols</text>
+      <path d="M23.6,87.7 Q95.3,87.5 165.1,87.7 Q165.7,104.0 164.9,124.8 Q93.2,126.3 23.1,125.3 Q23.8,108.3 23.7,88.4" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text xml:space="preserve" x="94" y="104" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#4a626b">Papers.csv</text>
+      <text x="94" y="117" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#4a626b" opacity="0.7">509 rows · 140 cols</text>
+      <text x="24" y="142" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#4a626b" opacity="0.7">— also JSON, XML, spreadsheets, HTML</text>
+
+      <path d="M164.8,84.7 Q181.9,89.5 200.0,83.8" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round"/><path d="M200.0,84.0 L191.7,80.5" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M200.0,84.0 L195.1,91.6" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <path d="M204.1,45.8 Q269.4,47.4 333.1,45.3 Q336.1,84.9 335.0,121.0 Q267.5,124.0 204.6,122.6 Q203.6,85.8 203.5,45.5" fill="none" stroke="#4a626b" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="269" y="76" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#4a626b">Facade-X</text>
+      <text x="269" y="94" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#4a626b" opacity="0.7">SPARQL Anything</text>
+      <text x="269" y="110" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#4a626b" opacity="0.7">no mapping yet</text>
+
+      <path d="M336.7,82.8 Q354.4,90.4 368.8,85.0" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round"/><path d="M370.0,84.0 L361.4,81.3" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M370.0,84.0 L365.8,92.0" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <path d="M374.0,46.0 L590.0,46.0 L590.0,122.0 L374.0,122.0 Z" fill="#e9f0f2" stroke="none"/><path d="M372.8,46.1 Q483.1,47.7 589.4,46.4 Q589.8,84.1 590.8,123.2 Q481.5,124.0 373.8,121.1 Q372.9,81.3 373.8,46.0" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text xml:space="preserve" x="386" y="66" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">?row xyz:id           "1f0c9a7e…"</text>
+      <text xml:space="preserve" x="386" y="82" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">?row xyz:person_email "a@b.org"</text>
+      <text xml:space="preserve" x="386" y="98" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">?row xyz:dc_title_en  "Soil…"</text>
+      <text x="386" y="115" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#4a626b" opacity="0.7">one triple per cell — every column, verbatim</text>
+
+      <text x="620" y="66" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">Nothing is decided here.</text>
+      <text x="620" y="84" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">The file is now a graph, so the</text>
+      <text x="620" y="102" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">same pattern machinery applies</text>
+      <text x="620" y="120" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">to it as to a triplestore.</text>
+
+      <path d="M22.8,169.1 Q480.7,167.3 934.9,168.5" fill="none" stroke="#4a626b" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="round"/>
+      <text xml:space="preserve" x="24" y="194" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#8d5a0c">STEP TWO — THE PATTERN DECIDES: WHICH COLUMN, AND WHAT THE VALUE HAS TO GO THROUGH</text>
+
+      <path d="M24.0,208.0 L206.0,208.0 L206.0,326.0 L24.0,326.0 Z" fill="#f7edd9" stroke="none"/><path d="M24.8,209.7 Q114.8,210.8 204.6,208.9 Q205.4,268.1 206.4,325.5 Q113.1,325.8 23.5,325.2 Q26.3,268.9 25.5,212.0" fill="none" stroke="#8d5a0c" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="115" y="228" text-anchor="middle" font-family="Instrument Serif,serif" font-size="18" fill="#8d5a0c">spat:SourceMap</text>
+      <text xml:space="preserve" x="36" y="250" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">mapFrom   one column</text>
+      <text xml:space="preserve" x="36" y="265" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">mapFirst  first of several</text>
+      <text xml:space="preserve" x="36" y="280" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">mapEach   all of several</text>
+      <text xml:space="preserve" x="36" y="299" font-family="IBM Plex Mono,monospace" font-size="9" fill="#8d5a0c">mapTo     → the variable</text>
+      <text x="36" y="316" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#8d5a0c">one per logical field</text>
+
+      <path d="M207.6,265.6 Q222.5,273.8 239.3,265.1" fill="none" stroke="#8d5a0c" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round"/><path d="M238.0,266.0 L229.2,263.9" stroke="#8d5a0c" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M238.0,266.0 L234.4,274.3" stroke="#8d5a0c" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+
+      <path d="M243.2,241.4 Q292.2,241.1 340.0,239.8 Q338.2,265.3 339.0,293.6 Q291.7,291.1 242.1,292.9 Q241.4,268.3 244.6,239.9" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text xml:space="preserve" x="291" y="262" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">separator</text>
+      <text x="291" y="277" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#4a626b" opacity="0.7">split on "||"</text>
+      <path d="M341.2,267.0 Q351.8,272.2 361.1,265.5" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round"/><path d="M362.0,266.0 L353.1,264.6" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M362.0,266.0 L359.1,274.5" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <path d="M364.3,240.4 Q423.1,239.9 485.5,239.3 Q486.9,265.1 487.5,291.6 Q427.6,292.0 367.0,292.1 Q366.4,267.5 362.1,239.2" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text xml:space="preserve" x="426" y="262" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">valuePattern*</text>
+      <text x="426" y="277" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#4a626b" opacity="0.7">keep / drop by regex</text>
+      <path d="M488.4,267.3 Q499.0,271.6 506.9,264.9" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round"/><path d="M508.0,266.0 L499.1,264.7" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M508.0,266.0 L505.2,274.6" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <path d="M511.1,240.5 Q569.8,239.9 631.6,240.9 Q628.7,267.4 630.6,293.7 Q573.7,292.1 513.0,293.4 Q512.3,266.2 509.7,241.2" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text xml:space="preserve" x="571" y="262" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">gist:requires</text>
+      <text x="571" y="277" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#4a626b" opacity="0.7">trim · collapse space</text>
+      <path d="M630.6,265.0 Q642.2,274.1 650.5,265.9" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round"/><path d="M652.0,266.0 L643.0,265.9" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M652.0,266.0 L650.4,274.9" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <path d="M655.0,238.6 Q709.8,236.3 768.9,238.5 Q766.4,264.5 768.0,292.8 Q710.4,290.8 655.7,291.3 Q654.6,263.1 656.5,239.8" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text xml:space="preserve" x="712" y="262" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">requiresDatatype</text>
+      <text x="712" y="277" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#4a626b" opacity="0.7">cast the literal</text>
+
+      <path d="M770.4,267.4 Q783.5,274.4 792.8,266.8" fill="none" stroke="#0d6b57" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round"/><path d="M794.0,266.0 L785.0,265.8" stroke="#0d6b57" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M794.0,266.0 L792.3,274.8" stroke="#0d6b57" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <path d="M798.0,240.0 L936.0,240.0 L936.0,292.0 L798.0,292.0 Z" fill="#e2f0eb" stroke="none"/><path d="M798.5,239.2 Q867.9,239.1 934.6,240.7 Q935.5,267.2 936.6,292.9 Q867.7,290.6 796.7,290.5 Q795.5,263.8 799.8,237.3" fill="none" stroke="#0d6b57" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="867" y="262" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">one CONSTRUCT</text>
+      <text x="867" y="278" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#0d6b57">32,245 triples</text>
+
+      <text x="24" y="352" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">The declarations are the deliverable. The query is compiled from them — nobody maintains 400 lines of hand-written SPARQL.</text>
+    </svg>

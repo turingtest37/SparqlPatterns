@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="492" viewBox="0 0 960 492" text-rendering="geometricPrecision" role="img" aria-label="The spat:Rewrite rule on the left and the SPARQL it compiles to on the right, with what the driver does underneath.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <text xml:space="preserve" x="24" y="28" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#9c3a26">SRUL:REWRITE</text>
+      <text xml:space="preserve" x="24" y="52" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.5">WHAT YOU WRITE</text>
+      <text xml:space="preserve" x="500" y="52" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.5">WHAT THE COMPILER EMITS — NOBODY TYPES THIS</text>
+      <rect x="24" y="62" width="440" height="200" rx="4" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text xml:space="preserve" x="36" y="82" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:RetireListing a spat:Rule ;</text>
+      <text xml:space="preserve" x="36" y="100" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:rewriteMode spat:Rewrite ;</text>
+      <text xml:space="preserve" x="36" y="116" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:strategy    spat:Once .</text>
+      <text xml:space="preserve" x="36" y="148" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">L  :_L a mg:Listing ;</text>
+      <text xml:space="preserve" x="36" y="164" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">       mg:status mg:Active ;</text>
+      <text xml:space="preserve" x="36" y="180" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">       mg:venue  :_V .</text>
+      <text xml:space="preserve" x="36" y="212" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">R  :_L a mg:Listing ;</text>
+      <text xml:space="preserve" x="36" y="228" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">       mg:status mg:Retired ;</text>
+      <text xml:space="preserve" x="36" y="244" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">       mg:venue  :_V .</text>
+      <rect x="500" y="62" width="436" height="216" rx="4" fill="#e9f0f2" stroke="#9c3a26" stroke-width="1.5"/>
+      <text xml:space="preserve" x="512" y="82" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">DELETE {</text>
+      <text xml:space="preserve" x="512" y="100" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">  ?_L mg:status mg:Active .        ← L ∖ I</text>
+      <text xml:space="preserve" x="512" y="116" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">}</text>
+      <text xml:space="preserve" x="512" y="132" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">INSERT {</text>
+      <text xml:space="preserve" x="512" y="148" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">  ?_L mg:status mg:Retired .       ← R ∖ I</text>
+      <text xml:space="preserve" x="512" y="164" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">}</text>
+      <text xml:space="preserve" x="512" y="180" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">USING &lt;urn:book:A&gt;</text>
+      <text xml:space="preserve" x="512" y="196" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">WHERE {</text>
+      <text xml:space="preserve" x="512" y="212" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">  ?_L a mg:Listing .</text>
+      <text xml:space="preserve" x="512" y="228" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">  ?_L mg:status mg:Active .</text>
+      <text xml:space="preserve" x="512" y="244" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">  ?_L mg:venue  ?_V .</text>
+      <text xml:space="preserve" x="512" y="260" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">}</text>
+      <line x1="24" y1="294" x2="936" y2="294" stroke="#4a626b" stroke-opacity="0.18"/>
+      <text xml:space="preserve" x="24" y="320" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">I is derived</text>
+      <text x="150" y="320" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">a mg:Listing and mg:venue appear in BOTH, so they survive</text>
+      <text xml:space="preserve" x="24" y="342" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">the driver</text>
+      <text x="150" y="342" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">one atomic update, staged in five operations</text>
+      <text xml:space="preserve" x="24" y="364" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">your data</text>
+      <text x="150" y="364" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">changes in place — this is why every firing is reversible</text>
+      <text xml:space="preserve" x="24" y="386" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9c3a26">used for</text>
+      <text x="150" y="386" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">correcting, retiring, moving a state forward</text>
+    </svg>

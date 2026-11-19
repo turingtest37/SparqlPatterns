@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" text-rendering="geometricPrecision" role="img" aria-label="When a language model writes Turtle directly, four independent failure modes appear: invented IRIs, drifted namespaces, misspelled controlled-vocabulary terms, and silently unsatisfied ontology axioms.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs><marker id="b2" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker></defs>
+
+      <rect x="24" y="32" width="112" height="44" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text x="80" y="52" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">the document</text>
+      <text x="80" y="67" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#4a626b" opacity="0.7">a 300-page protocol</text>
+      <line x1="138" y1="54" x2="170" y2="54" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#b2)"/>
+      <rect x="174" y="32" width="196" height="44" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text x="272" y="52" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">a model, a prompt,</text>
+      <text x="272" y="67" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">an ontology to read</text>
+      <line x1="372" y1="54" x2="404" y2="54" stroke="#9c3a26" marker-end="url(#b2)"/>
+      <rect x="408" y="24" width="230" height="60" rx="3" fill="#f8e9e4" stroke="#9c3a26" stroke-width="1.5"/>
+      <text x="523" y="48" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#9c3a26">it writes the Turtle itself</text>
+      <text x="523" y="68" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#9c3a26">every IRI is typed by the model</text>
+
+      <text x="668" y="44" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">The prompt grows to hold</text>
+      <text x="668" y="60" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">back the failures below —</text>
+      <text x="668" y="76" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">and never quite manages.</text>
+
+      <text xml:space="preserve" x="24" y="118" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#9c3a26">FOUR INDEPENDENT WAYS IT GOES WRONG — NONE OF WHICH THE OUTPUT ADMITS TO</text>
+
+      <rect x="24" y="134" width="220" height="128" rx="3" fill="#f8e9e4" stroke="#9c3a26"/>
+      <text x="36" y="154" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#9c3a26">invented identifiers</text>
+      <text xml:space="preserve" x="36" y="176" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9c3a26">mock3:_Study_demoSTUDY</text>
+      <text xml:space="preserve" x="36" y="190" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9c3a26">mock3:_Study_demo_study</text>
+      <text xml:space="preserve" x="36" y="204" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9c3a26">mock3:_Study_DemoStudy</text>
+      <text x="36" y="226" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">three runs, three IRIs, three</text>
+      <text x="36" y="240" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">nodes for one study — and</text>
+      <text x="36" y="254" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">nothing joins to anything</text>
+
+      <rect x="256" y="134" width="220" height="128" rx="3" fill="#f8e9e4" stroke="#9c3a26"/>
+      <text x="268" y="154" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#9c3a26">namespace drift</text>
+      <text xml:space="preserve" x="268" y="176" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9c3a26">mockx:_AgreementType_…</text>
+      <text xml:space="preserve" x="268" y="190" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9c3a26">mock3:_AgreementType_…</text>
+      <text x="268" y="212" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">taxonomy, data and ontology</text>
+      <text x="268" y="226" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">namespaces are one character</text>
+      <text x="268" y="240" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">apart. The wrong one still</text>
+      <text x="268" y="254" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">parses, loads and validates</text>
+
+      <rect x="488" y="134" width="220" height="128" rx="3" fill="#f8e9e4" stroke="#9c3a26"/>
+      <text x="500" y="154" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#9c3a26">controlled terms, misspelled</text>
+      <text xml:space="preserve" x="500" y="176" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9c3a26">…ElectronicAddressType_email</text>
+      <text xml:space="preserve" x="500" y="190" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9c3a26">…ElectronicAddressType_email_address</text>
+      <text x="500" y="212" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">one of these is in the taxonomy.</text>
+      <text x="500" y="226" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">The other is a dangling IRI that</text>
+      <text x="500" y="240" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">looks exactly as plausible —</text>
+      <text x="500" y="254" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">a real case, from a real prompt</text>
+
+      <rect x="720" y="134" width="216" height="128" rx="3" fill="#f8e9e4" stroke="#9c3a26"/>
+      <text x="732" y="154" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#9c3a26">axioms quietly unmet</text>
+      <text x="732" y="176" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">the ontology says a Personnel</text>
+      <text x="732" y="190" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">must be employed by an</text>
+      <text x="732" y="204" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">Organization. Sometimes it is.</text>
+      <text x="732" y="226" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">The prompt restates every axiom</text>
+      <text x="732" y="240" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">in prose and hopes. Compliance</text>
+      <text x="732" y="254" font-family="IBM Plex Sans,sans-serif" font-size="10" fill="#9c3a26">is re-argued on every document</text>
+
+      <line x1="24" y1="294" x2="936" y2="294" stroke="#4a626b" stroke-opacity="0.18"/>
+      <text x="24" y="322" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#4a626b">What these have in common is not that the model is unreliable at reading. It reads the document well —</text>
+      <text x="24" y="342" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#4a626b">that is the judgement you actually wanted from it.</text>
+      <text x="24" y="376" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#9c3a26">Every failure above is in the <tspan font-style="italic">mechanical</tspan> half: spelling an identifier, choosing a namespace,</text>
+      <text x="24" y="396" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#9c3a26">recalling a code, satisfying an axiom. None of it needs judgement, and all of it was delegated anyway.</text>
+      <text x="24" y="422" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#8d5a0c">So: keep the reading, take back the mechanism.</text>
+    </svg>

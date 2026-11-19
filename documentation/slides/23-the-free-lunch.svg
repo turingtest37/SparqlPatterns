@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" text-rendering="geometricPrecision" role="img" aria-label="Three orderings of the same three monotone rules reach the same fixpoint, because an Assert rule with no negative condition is monotone and a set of them has a unique least fixpoint.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs><marker id="h1" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker>
+        <marker id="h1d" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+        <polygon points="0,0 10,4 0,8" fill="#0d6b57"/></marker></defs>
+
+      <text xml:space="preserve" x="24" y="30" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">THREE RULES, RUN IN THREE ORDERS</text>
+
+      <rect x="24" y="46" width="30" height="30" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text xml:space="preserve" x="39" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#4a626b">A</text>
+      <line x1="56" y1="61" x2="76" y2="61" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#h1)"/>
+      <rect x="80" y="46" width="30" height="30" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text xml:space="preserve" x="95" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#4a626b">B</text>
+      <line x1="112" y1="61" x2="132" y2="61" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#h1)"/>
+      <rect x="136" y="46" width="30" height="30" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text xml:space="preserve" x="151" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#4a626b">C</text>
+
+      <rect x="24" y="94" width="30" height="30" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text xml:space="preserve" x="39" y="114" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#4a626b">C</text>
+      <line x1="56" y1="109" x2="76" y2="109" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#h1)"/>
+      <rect x="80" y="94" width="30" height="30" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text xml:space="preserve" x="95" y="114" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#4a626b">A</text>
+      <line x1="112" y1="109" x2="132" y2="109" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#h1)"/>
+      <rect x="136" y="94" width="30" height="30" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text xml:space="preserve" x="151" y="114" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#4a626b">B</text>
+
+      <rect x="24" y="142" width="30" height="30" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text xml:space="preserve" x="39" y="162" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#4a626b">B</text>
+      <line x1="56" y1="157" x2="76" y2="157" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#h1)"/>
+      <rect x="80" y="142" width="30" height="30" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text xml:space="preserve" x="95" y="162" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#4a626b">C</text>
+      <line x1="112" y1="157" x2="132" y2="157" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#h1)"/>
+      <rect x="136" y="142" width="30" height="30" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text xml:space="preserve" x="151" y="162" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#4a626b">A</text>
+
+      <path d="M172 61 Q240 61 260 104" fill="none" stroke="#0d6b57"/>
+      <path d="M172 109 L260 109" fill="none" stroke="#0d6b57"/>
+      <path d="M172 157 Q240 157 260 114" fill="none" stroke="#0d6b57"/>
+      <line x1="260" y1="109" x2="292" y2="109" stroke="#0d6b57" marker-end="url(#h1d)"/>
+
+      <rect x="296" y="76" width="200" height="66" rx="4" fill="#e2f0eb" stroke="#0d6b57" stroke-width="1.5"/>
+      <text x="396" y="104" text-anchor="middle" font-family="Instrument Serif,serif" font-size="20" fill="#0d6b57">one answer</text>
+      <text x="396" y="126" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#0d6b57">the same graph, every time</text>
+
+      <text x="530" y="72" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">An <tspan font-family="IBM Plex Mono,monospace" font-size="11">Assert</tspan> rule with no negative condition</text>
+      <text x="530" y="90" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">is <tspan font-style="italic">monotone</tspan>: it only ever adds.</text>
+      <text x="530" y="116" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">A set of monotone rules has a unique least</text>
+      <text x="530" y="134" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">fixpoint — Knaster–Tarski, 1928 and 1955.</text>
+      <text x="530" y="160" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">So order cannot change the answer, and</text>
+      <text x="530" y="178" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57"><tspan font-family="IBM Plex Mono,monospace" font-size="11">spat:priority</tspan> has nothing to decide.</text>
+
+      <line x1="24" y1="212" x2="936" y2="212" stroke="#4a626b" stroke-opacity="0.18"/>
+      <text xml:space="preserve" x="24" y="238" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">WHY THIS MATTERS COMMERCIALLY</text>
+      <text x="24" y="264" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">"Does the order our rules run in change the answer?" is the question every rules engine eventually fails to answer.</text>
+      <text x="24" y="282" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">The general form needs critical-pair analysis, is expensive, and gives an incomplete answer.</text>
+      <text x="24" y="310" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#0d6b57">Here the common case is decided by a one-line check over the rule set:</text>
+
+      <rect x="24" y="324" width="912" height="34" rx="3" fill="#e2f0eb" stroke="#0d6b57"/>
+      <text xml:space="preserve" x="480" y="346" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#0d6b57">is any rule a Rewrite, or does any carry a spat:hasNegativeCondition ?   —   if not, order is irrelevant</text>
+
+      <text x="24" y="386" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">Both exceptions are non-monotone for the same reason: a <tspan font-family="IBM Plex Mono,monospace" font-size="11">Rewrite</tspan> deletes, and a guard can be <tspan font-style="italic">disabled</tspan> by facts a</text>
+      <text x="24" y="404" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">previous rule added. Everything else is free — and in practice most rule sets are everything else.</text>
+    </svg>

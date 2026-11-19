@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" text-rendering="geometricPrecision" role="img" aria-label="The complete TriG source of the seeding rule — rule metadata and variable descriptions in the default graph, and the match and construct patterns as named graphs — beside one register passing through it.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs>
+      <marker id="r1" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto"><polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker>
+      <marker id="r1d" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto"><polygon points="0,0 10,4 0,8" fill="#0d6b57"/></marker>
+      </defs>
+      <text xml:space="preserve" x="24" y="28" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">THE RULE, COMPLETE — NOTHING OMITTED, NOTHING ABBREVIATED</text>
+      <rect x="24" y="42" width="566" height="482" rx="3" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text xml:space="preserve" x="36" y="62" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c" opacity="0.5"># the rule: what to match, what to construct, and how to run it</text>
+      <text xml:space="preserve" x="36" y="78" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:RegisterPostsToItsOwnCode</text>
+      <text xml:space="preserve" x="36" y="94" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    a spat:Rule ;</text>
+      <text xml:space="preserve" x="36" y="110" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:rewriteMode         spat:Assert ;</text>
+      <text xml:space="preserve" x="36" y="126" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:strategy            spat:Once ;</text>
+      <text xml:space="preserve" x="36" y="142" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:hasMatchPattern     :RegisterPostsToItsOwnCode_L ;</text>
+      <text xml:space="preserve" x="36" y="158" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:hasConstructPattern :RegisterPostsToItsOwnCode_R .</text>
+      <text xml:space="preserve" x="36" y="190" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:RegisterPostsToItsOwnCode_L  a spat:SparqlPattern .</text>
+      <text xml:space="preserve" x="36" y="206" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:RegisterPostsToItsOwnCode_R  a spat:SparqlPattern .</text>
+      <text xml:space="preserve" x="36" y="238" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c" opacity="0.5"># the variables, described in the DEFAULT graph</text>
+      <text xml:space="preserve" x="36" y="254" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:_Reg</text>
+      <text xml:space="preserve" x="36" y="270" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    a gist:FinancialRegister , spat:SparqlVariable ;</text>
+      <text xml:space="preserve" x="36" y="286" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:variableText "?_Reg" .</text>
+      <text xml:space="preserve" x="36" y="318" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:_Code</text>
+      <text xml:space="preserve" x="36" y="334" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    a gist:GeneralLedgerAccountCode , spat:SparqlVariable ;</text>
+      <text xml:space="preserve" x="36" y="350" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:variableText "?_Code" .</text>
+      <text xml:space="preserve" x="36" y="382" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c" opacity="0.5"># L — the pattern IS its named graph, so this is TriG, not Turtle</text>
+      <text xml:space="preserve" x="36" y="398" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:RegisterPostsToItsOwnCode_L {</text>
+      <text xml:space="preserve" x="36" y="414" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">    :_Reg  gist:isCategorizedBy  :_Code .</text>
+      <text xml:space="preserve" x="36" y="430" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">}</text>
+      <text xml:space="preserve" x="36" y="462" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c" opacity="0.5"># R</text>
+      <text xml:space="preserve" x="36" y="478" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:RegisterPostsToItsOwnCode_R {</text>
+      <text xml:space="preserve" x="36" y="494" font-family="IBM Plex Mono,monospace" font-size="10" fill="#005c7d">    :_Reg  gist:contributesTo    :_Code .</text>
+      <text xml:space="preserve" x="36" y="510" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">}</text>
+      <text xml:space="preserve" x="620" y="28" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">ONE REGISTER, THROUGH IT</text>
+      <rect x="620" y="42" width="316" height="96" rx="3" fill="none" stroke="#4a626b"/>
+      <text x="632" y="62" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b">what it reads</text>
+      <text xml:space="preserve" x="632" y="78" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">acct:_Register_6110</text>
+      <text xml:space="preserve" x="632" y="94" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">    a gist:FinancialRegister ;</text>
+      <text xml:space="preserve" x="632" y="110" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">    gist:isCategorizedBy</text>
+      <text xml:space="preserve" x="632" y="126" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b">        acct:_GLCode_6110 .</text>
+      <line x1="778" y1="144" x2="778" y2="168" stroke="#0d6b57" marker-end="url(#r1d)"/>
+      <rect x="620" y="174" width="316" height="80" rx="3" fill="#e2f0eb" stroke="#0d6b57" stroke-width="1.5"/>
+      <text x="632" y="194" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#0d6b57">what it writes</text>
+      <text xml:space="preserve" x="632" y="210" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">acct:_Register_6110</text>
+      <text xml:space="preserve" x="632" y="226" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">    gist:contributesTo</text>
+      <text xml:space="preserve" x="632" y="242" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">        acct:_GLCode_6110 .</text>
+      <text x="620" y="284" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#0d6b57">× 3 registers — 6110, 6120, 6210</text>
+      <text x="620" y="306" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b" opacity="0.7">The construct pattern is instantiated</text>
+      <text x="620" y="322" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b" opacity="0.7">once per solution of the match pattern.</text>
+      <text x="620" y="338" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b" opacity="0.7">Three registers in the chart, so three</text>
+      <text x="620" y="354" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b" opacity="0.7">contributions, and the rule is finished.</text>
+    </svg>

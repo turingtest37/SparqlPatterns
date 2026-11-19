@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" text-rendering="geometricPrecision" role="img" aria-label="Three kinds of source feed one pattern, which reads three ways — as a query, as a template, and as a shape — producing and governing a knowledge graph.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <defs>
+        <marker id="a1" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+          <polygon points="0,0 10,4 0,8" fill="#4a626b"/></marker>
+        <marker id="a1p" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+          <polygon points="0,0 10,4 0,8" fill="#8d5a0c"/></marker>
+      </defs>
+
+      <text xml:space="preserve" x="24" y="34" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">SOURCES</text>
+      <rect x="24" y="48" width="164" height="40" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text x="106" y="66" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#4a626b">Document</text>
+      <text xml:space="preserve" x="106" y="80" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">PDF · Word · free text</text>
+      <rect x="24" y="100" width="164" height="40" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text x="106" y="118" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#4a626b">Table</text>
+      <text xml:space="preserve" x="106" y="132" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">CSV · JSON · XML · SQL</text>
+      <rect x="24" y="152" width="164" height="40" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <text x="106" y="170" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#4a626b">Graph</text>
+      <text xml:space="preserve" x="106" y="184" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">RDF already in a store</text>
+
+      <text x="24" y="214" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#4a626b" opacity="0.7">Document and Table arrive from outside the graph — that is ingest. Graph is transformation already inside it.</text>
+      <text x="24" y="230" font-family="IBM Plex Sans,sans-serif" font-size="11" fill="#8d5a0c">The same pattern serves both, which is why "load it" and "reason over it" stop being separate toolchains.</text>
+
+      <path d="M190 68 L232 68 L232 118" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <path d="M190 120 L232 120" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <path d="M190 172 L232 172 L232 122" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <line x1="232" y1="120" x2="286" y2="120" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#a1)"/>
+
+      <rect x="290" y="76" width="184" height="88" rx="4" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text x="382" y="108" text-anchor="middle" font-family="Instrument Serif,serif" font-size="20" fill="#8d5a0c">the pattern</text>
+      <text xml:space="preserve" x="382" y="128" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">a graph of RDF, with variables</text>
+      <text xml:space="preserve" x="382" y="146" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">written in the domain ontology</text>
+
+      <text xml:space="preserve" x="536" y="34" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">THREE READINGS</text>
+      <path d="M476 96 L510 96 L510 62 L536 62" fill="none" stroke="#8d5a0c" marker-end="url(#a1p)"/>
+      <path d="M476 120 L536 120" fill="none" stroke="#8d5a0c" marker-end="url(#a1p)"/>
+      <path d="M476 144 L510 144 L510 178 L536 178" fill="none" stroke="#8d5a0c" marker-end="url(#a1p)"/>
+
+      <rect x="540" y="44" width="200" height="36" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.6"/>
+      <text x="552" y="60" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">as a QUERY — what to match</text>
+      <text xml:space="preserve" x="552" y="74" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">SPARQL WHERE</text>
+      <rect x="540" y="102" width="200" height="36" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.6"/>
+      <text x="552" y="118" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">as a TEMPLATE — what to build</text>
+      <text xml:space="preserve" x="552" y="132" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">SPARQL CONSTRUCT</text>
+      <rect x="540" y="160" width="200" height="36" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.6"/>
+      <text x="552" y="176" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">as a SHAPE — what must hold</text>
+      <text xml:space="preserve" x="552" y="190" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">SHACL NodeShape</text>
+
+      <path d="M742 62 L776 62 L776 116" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <path d="M742 120 L776 120" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <path d="M742 178 L776 178 L776 124" fill="none" stroke="#4a626b" stroke-opacity="0.4"/>
+      <line x1="776" y1="120" x2="812" y2="120" stroke="#4a626b" stroke-opacity="0.4" marker-end="url(#a1)"/>
+      <rect x="816" y="76" width="120" height="88" rx="4" fill="#e2f0eb" stroke="#0d6b57"/>
+      <text x="876" y="112" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#0d6b57">Knowledge</text>
+      <text x="876" y="130" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#0d6b57">Graph</text>
+
+      <line x1="24" y1="248" x2="936" y2="248" stroke="#4a626b" stroke-opacity="0.18"/>
+      <text xml:space="preserve" x="24" y="276" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.7">TODAY EACH READING IS A SEPARATE TECHNOLOGY, AUTHORED SEPARATELY, DRIFTING SEPARATELY</text>
+      <rect x="24" y="292" width="290" height="44" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-dasharray="3 3"/>
+      <text x="36" y="312" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">tabular mapping</text>
+      <text xml:space="preserve" x="36" y="327" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">R2RML · RML · Ontop</text>
+      <rect x="330" y="292" width="290" height="44" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-dasharray="3 3"/>
+      <text x="342" y="312" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">rules and inference</text>
+      <text xml:space="preserve" x="342" y="327" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">OWL · SHACL-AF · N3 · SPIN · Datalog</text>
+      <rect x="636" y="292" width="300" height="44" rx="3" fill="none" stroke="#4a626b" stroke-opacity="0.4" stroke-dasharray="3 3"/>
+      <text x="648" y="312" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">validation</text>
+      <text xml:space="preserve" x="648" y="327" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4a626b" opacity="0.7">SHACL · ShEx</text>
+      <text x="24" y="366" font-family="IBM Plex Sans,sans-serif" font-size="13" fill="#8d5a0c">A pattern is all three at once, because all three are the same graph read three ways.</text>
+    </svg>

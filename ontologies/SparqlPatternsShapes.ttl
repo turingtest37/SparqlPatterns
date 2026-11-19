@@ -1,0 +1,248 @@
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix gist:  <https://w3id.org/semanticarts/ns/ontology/gist/> .
+@prefix spat: <https://w3id.org/sparqlpatterns/ns/> .
+@prefix spats: <https://w3id.org/sparqlpatterns/ontology/SparqlPatternsShapes/> .
+@base <https://w3id.org/sparqlpatterns/ontology/SparqlPatternsShapes/> .
+
+<https://w3id.org/sparqlpatterns/ontology/SparqlPatternsShapes>
+    rdf:type owl:Ontology ;
+    owl:imports <https://w3id.org/sparqlpatterns/ontology/SparqlPatternsDefinitions> ;
+    skos:definition "Validation shapes for the SparqlPatterns vocabulary." ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:rightsHolder "Doug Beeson and Semantic Arts, Inc." ;
+    skos:prefLabel "SparqlPatterns Shapes" .
+
+
+#################################################################
+#    Variables
+#################################################################
+
+spats:SparqlVariableShape
+    rdf:type sh:NodeShape ;
+    sh:targetClass spat:SparqlVariable ;
+
+    sh:property [
+        sh:path spat:variableText ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[?$][a-zA-Z_][a-zA-Z0-9_]*$" ;
+        sh:message "spat:variableText must be a legal SPARQL variable: ? or $ followed by a letter or underscore." ;
+    ] ;
+
+    sh:property [
+        sh:path spat:iriTemplate ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        # RFC 6570 uses braces. The one template in the vocabulary used <id>, which no
+        # template processor would expand.
+        sh:pattern "\\{[a-zA-Z_][a-zA-Z0-9_]*\\}" ;
+        sh:message "spat:iriTemplate must contain at least one RFC 6570 Level 1 expression in braces, e.g. {term}. Angle brackets are not template syntax, and Level 2 reserved expansion ({+term}) is not supported." ;
+    ] ;
+
+    # The template expands to an absolute IRI, not to the local part of one -- so it has to
+    # start with a scheme. Without this, ':_Employee_{id}' passes the brace check above and
+    # then mints into whatever the empty prefix happens to be in the rule's own document,
+    # which for a rules file is the rules namespace.
+    sh:property [
+        sh:path spat:iriTemplate ;
+        sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:" ;
+        sh:message "spat:iriTemplate must expand to an absolute IRI, so it must begin with a scheme, e.g. 'http://example.org/hr/employee/{id}'. A bare local part leaves the minting namespace implicit." ;
+    ] ;
+
+    # An empty enumeration compiles to VALUES ?v { }, which is legal SPARQL yielding no
+    # solutions -- a rule that can never fire. Almost always a truncated list.
+    sh:property [
+        sh:path spat:oneOf ;
+        sh:maxCount 1 ;
+        sh:not [ sh:hasValue rdf:nil ] ;
+        sh:message "spat:oneOf must be a single non-empty rdf:List. An empty list compiles to VALUES { }, so the rule could never fire." ;
+    ] ;
+
+    # The members are the values themselves: constant IRIs or literals. A blank node cannot be
+    # written in VALUES, and a "?x"^^spat:var member would be a variable among constants.
+    sh:property [
+        sh:path ( spat:oneOf [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+        sh:nodeKind sh:IRIOrLiteral ;
+        sh:not [ sh:datatype spat:var ] ;
+        sh:message "Every spat:oneOf member must be a constant IRI or literal: not a blank node, and not a \"?x\"^^spat:var variable." ;
+    ] ;
+
+    # A minted variable needs at least one slot binding. Slots bind by RDF identity rather
+    # than by matching the template text against a variable's name; the compiler additionally
+    # checks that every {slot} in the template has a binding and vice versa, which SHACL
+    # cannot express because it requires parsing the template string.
+    sh:property [
+        sh:path spat:hasSlot ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:message "spat:hasSlot must relate a variable to a spat:TemplateSlot node." ;
+    ] ;
+
+    # Two slots separated by nothing but unreserved characters cannot be told apart from the
+    # same characters inside a value, because that is exactly the set ENCODE_FOR_URI leaves
+    # alone. "x_y" + "z" and "x" + "y_z" both expand to x_y_z -- one IRI, so in RDF one
+    # identity, so two different things silently merged into one node.
+    #
+    # The regex looks for a closing brace followed by only-unreserved text and then an
+    # opening brace, which is precisely an ambiguous separator (the empty case included).
+    sh:property [
+        sh:path spat:iriTemplate ;
+        sh:not [ sh:pattern "\\}[A-Za-z0-9._~%-]*\\{" ] ;
+        sh:message "spat:iriTemplate separates two slots with nothing but unreserved characters (A-Z a-z 0-9 - . _ ~), which ENCODE_FOR_URI does not escape. Two distinct binding tuples could then expand to the same IRI and merge two things into one node. Separate slots with a character the encoder escapes, such as '/'." ;
+    ] .
+
+
+spats:MintedVariableShape
+    rdf:type sh:NodeShape ;
+    # Anything carrying a template is a minted variable, whether or not it says so -- and a
+    # template is spelled either on the variable (spat:iriTemplate) or by naming a shared
+    # spat:MintingFunction (spat:isMintedBy). Both spellings need slots and exclude oneOf.
+    sh:targetSubjectsOf spat:iriTemplate ;
+    sh:targetSubjectsOf spat:isMintedBy ;
+
+    # Enumerating and constructing are contradictory: oneOf says the value is one of these,
+    # the template says it is computed from other bindings.
+    sh:property [
+        sh:path spat:oneOf ;
+        sh:maxCount 0 ;
+        sh:message "A variable cannot carry both spat:oneOf and a template (spat:iriTemplate or spat:isMintedBy): one says its value is enumerated, the other that it is constructed." ;
+    ] ;
+
+    sh:property [
+        sh:path spat:hasSlot ;
+        sh:minCount 1 ;
+        sh:message "A variable with a spat:iriTemplate must bind at least one slot with spat:hasSlot. Without a binding the template cannot be expanded." ;
+    ] .
+
+
+# The two spellings of a template are alternatives. A variable carrying both would mint from
+# whichever one an engine happened to prefer, so it carries one.
+spats:MintedByFunctionShape
+    rdf:type sh:NodeShape ;
+    sh:targetSubjectsOf spat:isMintedBy ;
+
+    sh:property [
+        sh:path spat:iriTemplate ;
+        sh:maxCount 0 ;
+        sh:message "A variable names a spat:MintingFunction with spat:isMintedBy or carries its own spat:iriTemplate, not both: they are two spellings of one template, and which IRI it mints would be a guess." ;
+    ] ;
+
+    sh:property [
+        sh:path spat:isMintedBy ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "spat:isMintedBy names exactly one spat:MintingFunction, by IRI." ;
+    ] .
+
+
+# A MintingFunction is a template split in two: the constant namespace and the local part the
+# slots fill. Its template is namespace + localTemplate, verbatim, and that concatenation is
+# held to what spat:iriTemplate is held to -- absolute, a slot, no ambiguous separator.
+# Checked on each half here; the whole template is checked again by the compiler.
+spats:MintingFunctionShape
+    rdf:type sh:NodeShape ;
+    sh:targetClass spat:MintingFunction ;
+    sh:targetObjectsOf spat:isMintedBy ;
+
+    sh:property [
+        sh:path spat:namespace ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^{}]*$" ;
+        sh:message "A spat:MintingFunction declares exactly one spat:namespace: an absolute IRI (it must begin with a scheme) with no {slot} in it. The namespace is the constant part of every IRI the function mints; slots belong in spat:localTemplate." ;
+    ] ;
+
+    sh:property [
+        sh:path spat:localTemplate ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "\\{[a-zA-Z_][a-zA-Z0-9_]*\\}" ;
+        sh:message "A spat:MintingFunction declares exactly one spat:localTemplate string containing at least one RFC 6570 Level 1 {slot}. Without a slot every binding mints the same IRI." ;
+    ] ;
+
+    sh:property [
+        sh:path spat:localTemplate ;
+        sh:not [ sh:pattern "\\}[A-Za-z0-9._~%-]*\\{" ] ;
+        sh:message "spat:localTemplate separates two slots with nothing but unreserved characters (A-Z a-z 0-9 - . _ ~), which ENCODE_FOR_URI does not escape, so two distinct bindings could mint one IRI. Separate slots with ':' (see _Requirement_separator_colon)." ;
+    ] .
+
+
+spats:TemplateSlotShape
+    rdf:type sh:NodeShape ;
+    sh:targetObjectsOf spat:hasSlot ;
+
+    sh:property [
+        sh:path spat:slotName ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        # the name as it appears between braces, so the same character class as the template
+        sh:pattern "^[a-zA-Z_][a-zA-Z0-9_]*$" ;
+        sh:message "spat:slotName must be exactly one string naming the slot as it appears between braces in the template, without the braces." ;
+    ] ;
+
+    # An IRI naming a declared variable. The literal form was withdrawn when
+    # spat:LiteralVariable gave literal-position variables an IRI of their own, so a slot
+    # now binds by RDF identity on both halves. Whether the IRI actually resolves to a
+    # declared spat:SparqlVariable is a compiler check -- the declaration may sit in a
+    # different graph from the slot, which is beyond what a node shape can reach.
+    sh:property [
+        sh:path spat:hasSlotValue ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "spat:hasSlotValue must be exactly one IRI naming a declared spat:SparqlVariable. The literal form \"?x\"^^spat:var is no longer accepted: declare a spat:LiteralVariable and name it." ;
+    ] .
+
+
+#################################################################
+#    Literal variables
+#################################################################
+
+# A datatype describes a literal, so only a literal-position variable can require one. On a
+# resource variable it could never be met.
+spats:RequiresDatatypeShape
+    rdf:type sh:NodeShape ;
+    sh:targetSubjectsOf spat:requiresDatatype ;
+    sh:class spat:LiteralVariable ;
+    sh:message "Only a spat:LiteralVariable carries spat:requiresDatatype: a resource variable stands for a node, which has no datatype." .
+
+# "Every LiteralVariable declares exactly one datatype" was an owl:equivalentClass in
+# SparqlPatternsDefinitions.ttl, resting on an owl:Restriction over spat:requiresDatatype.
+# That is not OWL DL: requiresDatatype must be an AnnotationProperty, because its object is a
+# datatype IRI and OWL 2 forbids punning a datatype as an individual, and an annotation
+# property may not appear in a class expression. The axiom therefore put every importing
+# ontology outside DL while inferring nothing, since a reasoner ignores annotations.
+#
+# It is a constraint, not a definition -- a LiteralVariable missing its datatype is a broken
+# declaration, not a node of some other class -- so it belongs here.
+spats:LiteralVariableShape
+    rdf:type sh:NodeShape ;
+    sh:targetClass spat:LiteralVariable ;
+    skos:definition "A declared literal-position variable carries exactly one datatype and exactly one variable name." ;
+
+    sh:property [
+        sh:path spat:requiresDatatype ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A spat:LiteralVariable must declare exactly one spat:requiresDatatype, naming a datatype IRI. A compiler restricts the match to values of that datatype (or one derived from it) and refuses a computed value of any other." ;
+    ] ;
+
+    # The lexical form is what actually binds declaration to use: inside a pattern the
+    # variable is still the literal "?x"^^spat:var, so the declaration is reachable only by
+    # matching spat:variableText against it.
+    sh:property [
+        sh:path spat:variableText ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[?$][a-zA-Z_][a-zA-Z0-9_]*$" ;
+        sh:message "A spat:LiteralVariable must declare exactly one spat:variableText, matching ^[?$][a-zA-Z_][a-zA-Z0-9_]*$ -- the lexical form that binds this declaration to its uses inside pattern graphs." ;
+    ] .
+
+

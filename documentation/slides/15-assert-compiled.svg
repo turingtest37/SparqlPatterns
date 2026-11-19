@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" text-rendering="geometricPrecision" role="img" aria-label="The spat:Assert rule on the left and the SPARQL it compiles to on the right, with what the driver does underneath.">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+      <text xml:space="preserve" x="24" y="28" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#0d6b57">SRUL:ASSERT</text>
+      <text xml:space="preserve" x="24" y="52" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.5">WHAT YOU WRITE</text>
+      <text xml:space="preserve" x="500" y="52" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1" fill="#4a626b" opacity="0.5">WHAT THE COMPILER EMITS — NOBODY TYPES THIS</text>
+      <rect x="24" y="62" width="440" height="184" rx="4" fill="#f7edd9" stroke="#8d5a0c" stroke-width="1.5"/>
+      <text xml:space="preserve" x="36" y="82" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">:ClassifyBond a spat:Rule ;</text>
+      <text xml:space="preserve" x="36" y="100" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:rewriteMode  spat:Assert ;</text>
+      <text xml:space="preserve" x="36" y="116" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:strategy     spat:ToFixpoint ;</text>
+      <text xml:space="preserve" x="36" y="132" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">    spat:maxIterations 10 .</text>
+      <text xml:space="preserve" x="36" y="164" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">L  :_Sec a gist:FinancialInstrument ;</text>
+      <text xml:space="preserve" x="36" y="180" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">       mg:couponRate   "?r"^^spat:var ;</text>
+      <text xml:space="preserve" x="36" y="196" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">       mg:maturityDate "?m"^^spat:var .</text>
+      <text xml:space="preserve" x="36" y="228" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8d5a0c">R  :_Sec a mg:Bond .</text>
+      <rect x="500" y="62" width="436" height="168" rx="4" fill="#e9f0f2" stroke="#0d6b57" stroke-width="1.5"/>
+      <text xml:space="preserve" x="512" y="82" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">CONSTRUCT {</text>
+      <text xml:space="preserve" x="512" y="100" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">  ?_Sec a mg:Bond .</text>
+      <text xml:space="preserve" x="512" y="116" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">}</text>
+      <text xml:space="preserve" x="512" y="132" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">FROM &lt;urn:book:A&gt;</text>
+      <text xml:space="preserve" x="512" y="148" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">WHERE {</text>
+      <text xml:space="preserve" x="512" y="164" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">  ?_Sec a gist:FinancialInstrument .</text>
+      <text xml:space="preserve" x="512" y="180" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">  ?_Sec mg:couponRate   ?r .</text>
+      <text xml:space="preserve" x="512" y="196" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">  ?_Sec mg:maturityDate ?m .</text>
+      <text xml:space="preserve" x="512" y="212" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">}</text>
+      <line x1="24" y1="262" x2="936" y2="262" stroke="#4a626b" stroke-opacity="0.18"/>
+      <text xml:space="preserve" x="24" y="288" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">the driver</text>
+      <text x="150" y="288" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">unions the result back in and runs it AGAIN</text>
+      <text xml:space="preserve" x="24" y="310" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">stops when</text>
+      <text x="150" y="310" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">a round derives nothing new — see slide 16</text>
+      <text xml:space="preserve" x="24" y="332" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">your data</text>
+      <text x="150" y="332" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">grows; nothing is ever removed</text>
+      <text xml:space="preserve" x="24" y="354" font-family="IBM Plex Mono,monospace" font-size="10" fill="#0d6b57">used for</text>
+      <text x="150" y="354" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#4a626b">classification, derivation, closure — a rule as an inference rule</text>
+    </svg>

@@ -1,0 +1,652 @@
+@prefix : <https://w3id.org/sparqlpatterns/ontology/SparqlPatternsDefinitions/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix spat: <https://w3id.org/sparqlpatterns/ns/ontology/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <https://w3id.org/sparqlpatterns/ontology/SparqlPatternsDefinitions/> .
+
+<https://w3id.org/sparqlpatterns/ontology/SparqlPatternsDefinitions> rdf:type owl:Ontology ;
+                                                                      owl:versionIRI <https://w3id.org/sparqlpatterns/ontology/SparqlPatternsDefinitionsX.x.x> ;
+                                                                      owl:imports <https://w3id.org/semanticarts/ontology/gistCore14.0.0> ;
+                                                                      dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+                                                                      dcterms:rightsHolder "Doug Beeson and Semantic Arts, Inc." ;
+                                                                      skos:definition "Defines terms used in the creation of RDF patterns." ;
+                                                                      skos:prefLabel "SparqlPatterns Definitions" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/license
+dcterms:license rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/rightsHolder
+dcterms:rightsHolder rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2000/01/rdf-schema#label
+rdfs:label rdfs:label "label" .
+
+
+###  http://www.w3.org/2004/02/skos/core#definition
+skos:definition rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#editorialNote
+skos:editorialNote rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#example
+skos:example rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#prefLabel
+skos:prefLabel rdf:type owl:AnnotationProperty ;
+               rdfs:label "preferred label" .
+
+
+###  http://www.w3.org/2004/02/skos/core#scopeNote
+skos:scopeNote rdf:type owl:AnnotationProperty .
+
+
+###  https://w3id.org/semanticarts/ns/ontology/gist/domainIncludes
+gist:domainIncludes rdf:type owl:AnnotationProperty .
+
+
+###  https://w3id.org/semanticarts/ns/ontology/gist/rangeIncludes
+gist:rangeIncludes rdf:type owl:AnnotationProperty .
+
+
+###  https://w3id.org/sparqlpatterns/ns/requiresDatatype
+<https://w3id.org/sparqlpatterns/ns/requiresDatatype> rdf:type owl:AnnotationProperty ;
+                                                      skos:definition "Indicates the desired datatype for a bound literal variable." ;
+                                                      skos:prefLabel "datatype" ;
+                                                      skos:scopeNote """
+                 This is declared as an AnnotationProperty to avoid breaking OWL DL. The object is a datatype IRI, and
+                 OWL 2 DL does not permit a datatype to be punned as an individual, so there
+                 is no legal ObjectProperty reading of 'spat:requiresDatatype xsd:string'. That is also why spat:LiteralVariable no longer carries an equivalentClass
+                 of SparqlVariable and (requiresDatatype some rdfs:Datatype).
+                 """ ,
+                                                                     """
+                 What a compiler does with it. In a match pattern it restricts the match: a value
+                 of the required datatype, or of a built-in XSD type derived from it (xsd:decimal
+                 accepts an xsd:integer), matches, and any other value does not. A value the rule
+                 computes -- a binding's or an aggregation's -- that is not of the required type is
+                 an error naming the rule, not silently written or dropped. Only a
+                 spat:LiteralVariable may carry it. rdfs:Literal accepts any literal.
+
+                 xsd:int, xsd:long and the other bounded integer types, and xsd:dateTimeStamp, are
+                 refused as requirements: some stores report a value of these types as its base
+                 type (pyoxigraph says xsd:integer for an xsd:int), so a rule requiring one would
+                 match on one store and not on another. Require the base type.
+                 """ ;
+                                                      gist:domainIncludes <https://w3id.org/sparqlpatterns/ns/LiteralVariable> ;
+                                                      gist:rangeIncludes rdfs:Datatype .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  https://w3id.org/sparqlpatterns/ns/var
+<https://w3id.org/sparqlpatterns/ns/var> rdf:type rdfs:Datatype ;
+                                         skos:definition "The datatype for a SPARQL variable. Essentially a string that conforms to a pattern of starting with ? or $, as allowed by SPARQL." ;
+                                         skos:editorialNote """
+                 The facet has no ^ and $ anchors on purpose. XSD regular expressions are
+                 implicitly anchored to the whole lexical form, so ^ and $ are ordinary
+                 characters there -- the earlier pattern \"^[?$][a-zA-Z_]+\" therefore demanded
+                 a literal caret and matched nothing anyone would ever write. It also
+                 excluded digits, so \"?_Person_1\" failed its own datatype.
+
+                 SparqlPatternsShapes.ttl states the same rule as \"^[?$][a-zA-Z_][a-zA-Z0-9_]*$\".
+                 SHACL sh:pattern uses XPath regex semantics, which are *not* implicitly
+                 anchored, so the anchors are required there and forbidden here. The two are
+                 equivalent despite reading differently; keep them in step.
+                 """ ;
+                                         skos:prefLabel "var" ;
+                                         owl:equivalentClass [ rdf:type rdfs:Datatype ;
+                                                               owl:onDatatype xsd:string ;
+                                                               owl:withRestrictions ( [ xsd:pattern "[?$][a-zA-Z_][a-zA-Z0-9_]*"
+                                                                                      ]
+                                                                                    )
+                                                             ] .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://w3id.org/semanticarts/ns/ontology/gist/conformsTo
+gist:conformsTo rdf:type owl:ObjectProperty .
+
+
+###  https://w3id.org/sparqlpatterns/ns/concat
+<https://w3id.org/sparqlpatterns/ns/concat> rdf:type owl:ObjectProperty ;
+                                            rdfs:domain <https://w3id.org/sparqlpatterns/ns/SourceMap> ;
+                                            rdfs:range rdf:List ;
+                                            skos:definition "Values in the list are concatenated together as strings." ;
+                                            skos:prefLabel "concat" ;
+                                            skos:scopeNote "List members may be spat:var tagged literals or spat:LiteralVariable instances" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/hasSlot
+<https://w3id.org/sparqlpatterns/ns/hasSlot> rdf:type owl:ObjectProperty ;
+                                             rdfs:domain <https://w3id.org/sparqlpatterns/ns/SparqlVariable> ;
+                                             rdfs:range <https://w3id.org/sparqlpatterns/ns/TemplateSlot> ;
+                                             skos:definition "Relates a minted SparqlVariable to one of its template slot bindings." ;
+                                             skos:prefLabel "has slot" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/hasSlotValue
+<https://w3id.org/sparqlpatterns/ns/hasSlotValue> rdf:type owl:ObjectProperty ;
+                                                  rdfs:domain <https://w3id.org/sparqlpatterns/ns/TemplateSlot> ;
+                                                  rdfs:range <https://w3id.org/sparqlpatterns/ns/SparqlVariable> ;
+                                                  skos:definition "The declared spat:SparqlVariable supplying this slot's value." ;
+                                                  skos:prefLabel "has slot value" ;
+                                                  skos:scopeNote """
+A slot value typically names a spat:LiteralVariable (by IRI) and resolves through its variableText. The resolved text is inserted into the slot position to mint the IRI.
+The value must be bound by the match pattern. Minting from another minted variable is not supported as it would require ordering the BIND clauses.
+What a slot mints FROM is still a real choice. It is made by naming a different variable, not by spelling the reference differently.
+
+                   a spat:LiteralVariable      resolves to the literal its variable binds --
+                                                minting from an identifier's TEXT
+                   any other SparqlVariable     resolves to the IRI of the node its variable
+                                                binds -- minting from the identifier NODE
+
+                 Both compile identically, to ENCODE_FOR_URI(STR(?v)) on the variable's
+                 variableText. What differs is what ?v holds, which is a property of the
+                 variable's own declaration and never of the slot.
+""" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/isMintedBy
+<https://w3id.org/sparqlpatterns/ns/isMintedBy> rdf:type owl:ObjectProperty ;
+                                                skos:definition "Relates a Sparql variable to a minting function that determines the shape of the URI that the variable is bound to." ;
+                                                skos:prefLabel "is minted by" ;
+                                                skos:scopeNote """
+                 The gist:conformsTo spat:IriMintingPolicy of a function is descriptive: it
+                 records which gist:Requirements the convention is meant to meet. An engine
+                 need not enforce a requirement it has no stated algorithm for, and this
+                 vocabulary does not yet say how a policy names its requirements.
+                 """ ,
+                                                               """
+                 The shared spelling of spat:iriTemplate. The function's template is its
+                 spat:namespace followed by its spat:localTemplate, verbatim, and from there it
+                 is minted exactly as an iriTemplate is: RFC 6570 Level 1, each slot through
+                 ENCODE_FOR_URI. The point is to state a store's IRI convention once -- a
+                 namespace, a class-name midfix, how keys are joined -- rather than in every
+                 variable that mints, so that every rule minting a given kind of thing reaches
+                 the same IRI for the same key, and changing the convention is one edit.
+                 """ ,
+                                                               """
+                 The slots stay on the variable (spat:hasSlot), not on the function: what
+                 feeds a slot is a fact about the rule, and the function is shared between
+                 rules that bind it differently. A variable names at most one function and
+                 carries no spat:iriTemplate alongside it.
+                 """ ;
+                                                gist:domainIncludes <https://w3id.org/sparqlpatterns/ns/SparqlVariable> ;
+                                                gist:rangeIncludes <https://w3id.org/sparqlpatterns/ns/MintingFunction> .
+
+
+###  https://w3id.org/sparqlpatterns/ns/mapEach
+<https://w3id.org/sparqlpatterns/ns/mapEach> rdf:type owl:ObjectProperty ;
+                                             rdfs:domain <https://w3id.org/sparqlpatterns/ns/SourceMap> ;
+                                             rdfs:range rdf:List ;
+                                             skos:definition "The union of mappings from all valid list members." ;
+                                             skos:prefLabel "map each" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/mapFirst
+<https://w3id.org/sparqlpatterns/ns/mapFirst> rdf:type owl:ObjectProperty ;
+                                              rdfs:domain <https://w3id.org/sparqlpatterns/ns/SourceMap> ;
+                                              rdfs:range rdf:List ;
+                                              skos:definition "Applies to only the first valid list member." ;
+                                              skos:prefLabel "map first" ;
+                                              skos:scopeNote "The validity function for a particular item might be, for example, whether the current row of tabular data contains a valid entry at the column represented by the item." .
+
+
+###  https://w3id.org/sparqlpatterns/ns/mapFrom
+<https://w3id.org/sparqlpatterns/ns/mapFrom> rdf:type owl:ObjectProperty ;
+                                             rdfs:domain <https://w3id.org/sparqlpatterns/ns/SourceMap> ;
+                                             skos:definition "Designates a single attribute in a data source whose values will be assigned to a target variable in a SourceMap." ;
+                                             skos:prefLabel "map from" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/mapTo
+<https://w3id.org/sparqlpatterns/ns/mapTo> rdf:type owl:ObjectProperty ;
+                                           rdfs:domain <https://w3id.org/sparqlpatterns/ns/SourceMap> ;
+                                           rdfs:range <https://w3id.org/sparqlpatterns/ns/LiteralVariable> ;
+                                           skos:definition "The declared spat:LiteralVariable that receives the mapped value." ;
+                                           skos:prefLabel "map to" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/oneOf
+<https://w3id.org/sparqlpatterns/ns/oneOf> rdf:type owl:ObjectProperty ;
+                                           rdfs:domain <https://w3id.org/sparqlpatterns/ns/SparqlVariable> ;
+                                           rdfs:range rdf:List ;
+                                           skos:definition "Relates a SparqlVariable to a fixed list of allowable values." ;
+                                           skos:prefLabel "oneOf" ;
+                                           skos:scopeNote """
+                 Which role a variable takes is decided by the rest of the rule. Bound by a match
+                 pattern, it constrains, and the VALUES clause goes with the match (inside an
+                 aggregation's subquery, so it restricts what is folded). Read only by the
+                 construct pattern, a template slot, a binding or a filter, it generates, and the
+                 VALUES clause goes before them (after an aggregation's fold, so each total is
+                 written once per value rather than counted once per value). Read only by a
+                 negative condition, it is enumerated inside it: 'holds none of these'.
+
+                 The members are constants -- IRIs or literals, not blank nodes or variables -- and
+                 are written sorted, since VALUES is a set and authored order means nothing. A
+                 member of the wrong datatype for the variable's spat:requiresDatatype, a literal
+                 member on a variable used as a predicate or a graph, an empty list, and an
+                 enumerated variable that is also computed or minted are refused.
+                 """ ,
+                                                          """
+                 oneOf reads in both rewrite roles, and compiles to SPARQL VALUES in each.
+                 Used in a match pattern (L) it constrains the variable to the listed values.
+                 Used in a construct pattern (R) it generates: the pattern is instantiated
+                 once per value, yielding a disjoint union (a coproduct) rather than a single
+                 result. This makes parameterized graph generation fall out of the existing
+                 semantics with no additional vocabulary.
+                 """ .
+
+
+###  https://w3id.org/sparqlpatterns/ns/ontology/bindsInstancesOf
+spat:bindsInstancesOf rdf:type owl:ObjectProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://w3id.org/semanticarts/ns/ontology/gist/containedText
+gist:containedText rdf:type owl:DatatypeProperty .
+
+
+###  https://w3id.org/sparqlpatterns/ns/instructionText
+<https://w3id.org/sparqlpatterns/ns/instructionText> rdf:type owl:DatatypeProperty ;
+                                                     rdfs:subPropertyOf gist:containedText ;
+                                                     skos:definition "A string representation of additional instruction that may be needed for a particular pattern." ;
+                                                     skos:prefLabel "instructionText" ;
+                                                     skos:scopeNote "Guidance for a person or a language model, not an executable condition. A deterministic compiler cannot run it, and a compiler that ignored it would match more than the author meant, so the sparqlrules compiler refuses a rule that carries it. State a condition a compiler should apply as a pattern, a negative condition, a filter or a binding." .
+
+
+###  https://w3id.org/sparqlpatterns/ns/iriTemplate
+<https://w3id.org/sparqlpatterns/ns/iriTemplate> rdf:type owl:DatatypeProperty ;
+                                                 rdfs:subPropertyOf gist:containedText ;
+                                                 rdfs:seeAlso "https://datatracker.ietf.org/doc/html/rfc6570"^^xsd:anyURI ;
+                                                 skos:definition "An RFC 6570 URI Template that expands to the absolute IRI of a minted node. Each {slot} in the template is bound by a spat:hasSlot." ;
+                                                 skos:example """
+                 Template Level 1:
+                 'http://example.org/hr/employee/{id}', given id='E-4471', expands to the IRI
+                 <http://example.org/hr/employee/E-4471>. Given id='E 9902/A' it expands to
+                 <http://example.org/hr/employee/E%209902%2FA>.
+                 """ ;
+                                                 skos:prefLabel "IRI template" ;
+                                                 skos:scopeNote """
+                 Carrying an iriTemplate is what makes a SparqlVariable *minted*: where a rule
+                 writes it (in R, or in a negative condition, in a triple or as the pattern's
+                 graph) and L does not bind it, it is constructed from values bound by L.
+
+                 Where a match pattern reads it, it is matched instead -- a rule reading the
+                 nodes or graphs another rule minted -- and the template becomes a check: a
+                 match is kept only if the IRI is the one the template mints from the slot
+                 values the same match found. L must therefore bind every slot. So one pattern
+                 can be both one rule's output and the next rule's input, and a graph variable
+                 with a template never ranges over graphs the template could not have minted.
+
+                 Supports RFC 6570 Level 1 expansion only, for now. RFC 6570 Level 1 expansion ({slot}) is exactly SPARQL's
+                 ENCODE_FOR_URI: percent-encode everything outside RFC 3986's unreserved set.
+                 The expansion therefore compiles to
+                 BIND(IRI(CONCAT(..., ENCODE_FOR_URI(STR(?bound)), ...)) AS ?minted) and needs
+                 no template engine of its own.
+
+                 The template expands to an ABSOLUTE IRI, not to the local part of one.
+                 """ .
+
+
+###  https://w3id.org/sparqlpatterns/ns/localTemplate
+<https://w3id.org/sparqlpatterns/ns/localTemplate> rdf:type owl:DatatypeProperty ;
+                                                   rdfs:subPropertyOf gist:containedText ;
+                                                   rdfs:range xsd:string ;
+                                                   skos:definition "A string that describes the local part of an IRI as an RFC-6570 compliant template, without the namespace." ;
+                                                   skos:prefLabel "local template" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/mapFromString
+<https://w3id.org/sparqlpatterns/ns/mapFromString> rdf:type owl:DatatypeProperty ;
+                                                   rdfs:subPropertyOf gist:containedText ;
+                                                   rdfs:domain <https://w3id.org/sparqlpatterns/ns/SourceMap> ;
+                                                   rdfs:range xsd:string ;
+                                                   skos:definition "Map from the data source element designated by the string value." ;
+                                                   skos:prefLabel "map from string" ;
+                                                   skos:scopeNote """
+                 The string is whatever names the element in its own source: a column header
+                 for tabular data, a key for JSON, a step for XML. It is matched literally,
+                 so it carries the source's own spelling -- 'dc.title[en]' rather than any
+                 sanitized form a particular reader may produce.
+
+                 This is the string-valued counterpart of spat:mapFrom, and the two are
+                 alternatives rather than a pair: a SourceMap names its source once, by IRI
+                 or by string. The members of a spat:mapEach or spat:mapFirst list are
+                 strings of exactly this kind.
+                 """ .
+
+
+###  https://w3id.org/sparqlpatterns/ns/namespace
+<https://w3id.org/sparqlpatterns/ns/namespace> rdf:type owl:DatatypeProperty ;
+                                               rdfs:subPropertyOf owl:topDataProperty ;
+                                               rdfs:range [ rdf:type rdfs:Datatype ;
+                                                            owl:unionOf ( xsd:anyURI
+                                                                          xsd:string
+                                                                        )
+                                                          ] ;
+                                               skos:definition "Indicates an RDF namespace as an IRI or as a string that expands to an IRI." ;
+                                               skos:prefLabel "namespace" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/separator
+<https://w3id.org/sparqlpatterns/ns/separator> rdf:type owl:DatatypeProperty ;
+                                               rdfs:range xsd:string ;
+                                               skos:definition "The character or string which separates usable values in a multi-value field." ;
+                                               skos:prefLabel "split at" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/slotName
+<https://w3id.org/sparqlpatterns/ns/slotName> rdf:type owl:DatatypeProperty ;
+                                              rdfs:subPropertyOf gist:containedText ;
+                                              rdfs:domain <https://w3id.org/sparqlpatterns/ns/TemplateSlot> ;
+                                              skos:definition "The name of the slot as it appears between braces in the iriTemplate, without the braces." ;
+                                              skos:example "For the template \"http://example.org/hr/employee/{id}\" the slotName is 'id'." ;
+                                              skos:prefLabel "slot name" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/stringBefore
+<https://w3id.org/sparqlpatterns/ns/stringBefore> rdf:type owl:DatatypeProperty ;
+                                                  rdfs:domain <https://w3id.org/sparqlpatterns/ns/SourceMap> ;
+                                                  rdfs:range xsd:string ;
+                                                  skos:definition "Retain only the characters of an incoming value that appear before this string or the entire value if there is no match." ;
+                                                  skos:prefLabel "string before" ;
+                                                  skos:scopeNote "If the object string does not match the incoming value of the Source Map, the incoming value must be retained unchanged." .
+
+
+###  https://w3id.org/sparqlpatterns/ns/valuePatternExclude
+<https://w3id.org/sparqlpatterns/ns/valuePatternExclude> rdf:type owl:DatatypeProperty ;
+                                                         rdfs:subPropertyOf gist:containedText ;
+                                                         skos:definition "A regular expression which, if matched, excludes the incoming value." ;
+                                                         skos:prefLabel "value pattern exclude" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/valuePatternMatch
+<https://w3id.org/sparqlpatterns/ns/valuePatternMatch> rdf:type owl:DatatypeProperty ;
+                                                       rdfs:subPropertyOf gist:containedText ;
+                                                       skos:definition "A regular expression that must be matched at least once for the incoming string value to be retained." ;
+                                                       skos:prefLabel "value pattern match" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/variableText
+<https://w3id.org/sparqlpatterns/ns/variableText> rdf:type owl:DatatypeProperty ;
+                                                  rdfs:subPropertyOf gist:containedText ;
+                                                  skos:definition "The string representation of a SPARQL variable, i.e. starts with ? or $ and contains no spaces or other illegal characters." ;
+                                                  skos:prefLabel "variableText" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.w3.org/1999/02/22-rdf-syntax-ns#List
+rdf:List rdf:type owl:Class .
+
+
+###  http://www.w3.org/2000/01/rdf-schema#Datatype
+rdfs:Datatype rdf:type owl:Class .
+
+
+###  https://w3id.org/semanticarts/ns/ontology/gist/FormattedContent
+gist:FormattedContent rdf:type owl:Class .
+
+
+###  https://w3id.org/semanticarts/ns/ontology/gist/Requirement
+gist:Requirement rdf:type owl:Class .
+
+
+###  https://w3id.org/semanticarts/ns/ontology/gist/SchemaMetaData
+gist:SchemaMetaData rdf:type owl:Class .
+
+
+###  https://w3id.org/semanticarts/ns/ontology/gist/Specification
+gist:Specification rdf:type owl:Class .
+
+
+###  https://w3id.org/sparqlpatterns/ns/DocumentDataSource
+<https://w3id.org/sparqlpatterns/ns/DocumentDataSource> rdf:type owl:Class ;
+                                                        rdfs:subClassOf gist:FormattedContent ;
+                                                        skos:definition "An unstructured source of data that is presented as a human-readable document such as a Word document or PDF." ;
+                                                        skos:prefLabel "Document Data Source" ;
+                                                        skos:scopeNote "Unstructured documents may contain mark-up instructions that dictate how they are rendered, e.g. PDF contains markers for sections and table renderings. Markup is generally not as predictable or reliable as the fields of a structured source such as CSV or JSON." .
+
+
+###  https://w3id.org/sparqlpatterns/ns/GraphDataSource
+<https://w3id.org/sparqlpatterns/ns/GraphDataSource> rdf:type owl:Class ;
+                                                     rdfs:subClassOf gist:FormattedContent ;
+                                                     skos:definition "Data comes from an RDF graph such as a SPARQL named graph." ;
+                                                     skos:prefLabel "Graph Data Source" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/IriMintingPolicy
+<https://w3id.org/sparqlpatterns/ns/IriMintingPolicy> rdf:type owl:Class ;
+                                                      owl:equivalentClass [ owl:intersectionOf ( gist:Specification
+                                                                                                 [ rdf:type owl:Restriction ;
+                                                                                                   owl:onProperty [ owl:inverseOf gist:conformsTo
+                                                                                                                  ] ;
+                                                                                                   owl:someValuesFrom <https://w3id.org/sparqlpatterns/ns/MintingFunction>
+                                                                                                 ]
+                                                                                               ) ;
+                                                                            rdf:type owl:Class
+                                                                          ] ;
+                                                      rdfs:subClassOf gist:Specification ;
+                                                      skos:definition "Defines the general rules for IRIs minted by the system such as case policy (upper, lower, kebob, camel) and normalization (i.e. how to handle non-URI compatible characters)." ;
+                                                      skos:prefLabel "IRI Minting Policy" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/LiteralVariable
+<https://w3id.org/sparqlpatterns/ns/LiteralVariable> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <https://w3id.org/sparqlpatterns/ns/SparqlVariable> ;
+                                                     skos:definition "A literal variable sits in the object position of a pattern triple and represents the desired characteristics of a bound rdf:Literal." ;
+                                                     skos:prefLabel "Literal Variable" ;
+                                                     skos:scopeNote """Claude: Declaring a LiteralVariable gives a literal-position variable somewhere to hang metadata -- a datatype, an enumeration, a source map -- and gives spat:hasSlotValue and spat:mapTo an IRI to name instead of a string to match.
+Doug: Yeah, okay. That explains why you aren't getting laid.""" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/MintingFunction
+<https://w3id.org/sparqlpatterns/ns/MintingFunction> rdf:type owl:Class ;
+                                                     owl:equivalentClass [ owl:intersectionOf ( gist:SchemaMetaData
+                                                                                                [ rdf:type owl:Restriction ;
+                                                                                                  owl:onProperty <https://w3id.org/sparqlpatterns/ns/localTemplate> ;
+                                                                                                  owl:someValuesFrom xsd:string
+                                                                                                ]
+                                                                                                [ rdf:type owl:Restriction ;
+                                                                                                  owl:onProperty <https://w3id.org/sparqlpatterns/ns/namespace> ;
+                                                                                                  owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                                       owl:unionOf ( xsd:anyURI
+                                                                                                                                     xsd:string
+                                                                                                                                   )
+                                                                                                                     ]
+                                                                                                ]
+                                                                                              ) ;
+                                                                           rdf:type owl:Class
+                                                                         ] ;
+                                                     rdfs:subClassOf gist:SchemaMetaData ,
+                                                                     [ rdf:type owl:Restriction ;
+                                                                       owl:onProperty <https://w3id.org/sparqlpatterns/ns/namespace> ;
+                                                                       owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                                                     ] ;
+                                                     skos:definition "Defines a template and rules for minting an IRI." ;
+                                                     skos:prefLabel "Minting Function" ;
+                                                     skos:scopeNote "The namespace may be written as an xsd:anyURI or as an xsd:string -- either classifies a function -- but a function has at most one." .
+
+
+###  https://w3id.org/sparqlpatterns/ns/SourceMap
+<https://w3id.org/sparqlpatterns/ns/SourceMap> rdf:type owl:Class ;
+                                               rdfs:subClassOf gist:SchemaMetaData ;
+                                               skos:definition "Defines the correspondence between a source data field and a spat:var." ;
+                                               skos:prefLabel "Source Map" ;
+                                               skos:scopeNote "Agents should use instances of this class to establish a mapping between specific named attributes in a data source and the variables in a set of patterns." .
+
+
+###  https://w3id.org/sparqlpatterns/ns/SparqlPattern
+<https://w3id.org/sparqlpatterns/ns/SparqlPattern> rdf:type owl:Class ;
+                                                   rdfs:subClassOf gist:Specification ;
+                                                   skos:definition "Defines a graph of triples, each of which contains an instance of a SparqlVariable in at least one of the subject-predicate-object positions." ;
+                                                   skos:prefLabel "Sparql Pattern" ;
+                                                   skos:scopeNote """A SparqlPattern's IRI is also the IRI of the named graph that holds its pattern triples: the pattern IS its graph. This is what makes a pattern's extent answerable -- 'which triples am I compiling?' is GRAPH <pattern> { ?s ?p ?o } -- without adding any membership vocabulary. The SparqlPattern can indicate another named graph as the source of the triples to evaluate against the pattern.
+Pattern content lives inside the named graph; the description of a variable (variableText, iriTemplate, oneOf, instructionText, and the rdf:type spat:SparqlVariable assertion) lives in the default graph. A compiler can therefore emit the graph's triples as a Basic Graph Pattern directly.
+Because Turtle cannot express named graphs, pattern instances are serialised as TriG.""" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/SparqlVariable
+<https://w3id.org/sparqlpatterns/ns/SparqlVariable> rdf:type owl:Class ;
+                                                    rdfs:subClassOf gist:SchemaMetaData ;
+                                                    skos:definition "An entity that represents an IRI or a Literal in a SPARQL Basic Graph Pattern, or -- via srul:inGraph (see SparqlRules) -- the name of the graph a pattern is evaluated in." ;
+                                                    skos:example """
+                    Declared in the default graph:
+
+                    v:_IDType_1 a gist:IDType , spat:SparqlVariable ;
+                      spat:variableText \"?_IDType_1\" .
+
+                    and used in a pattern graph:
+
+                    v:_IDType_1 a gist:IDType ;
+                      skos:prefLabel \"?label\"^^spat:var .
+
+                    the pattern compiles to:
+
+                    ?_IDType_1 a gist:IDType ;
+                      skos:prefLabel ?label .
+                     """ ;
+                                                    skos:prefLabel "SparqlVariable" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/TabularDataSource
+<https://w3id.org/sparqlpatterns/ns/TabularDataSource> rdf:type owl:Class ;
+                                                       rdfs:subClassOf gist:FormattedContent ;
+                                                       skos:prefLabel "Tabular Data Source" .
+
+
+###  https://w3id.org/sparqlpatterns/ns/TemplateSlot
+<https://w3id.org/sparqlpatterns/ns/TemplateSlot> rdf:type owl:Class ;
+                                                  rdfs:subClassOf gist:SchemaMetaData ;
+                                                  skos:definition "Binds one {slot} of a spat:iriTemplate to the variable supplying its value." ;
+                                                  skos:prefLabel "Template Slot" ;
+                                                  skos:scopeNote "Slots bind by RDF identity, not by name matching between the template text and a variable's name." .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://w3id.org/semanticarts/ns/data/gist/_Requirement_COLLAPSE_WS
+<https://w3id.org/semanticarts/ns/data/gist/_Requirement_COLLAPSE_WS> rdf:type owl:NamedIndividual ,
+                                                                               gist:Requirement ;
+                                                                      skos:definition "Multiple internal whitespaces should be collapssed to a single space." .
+
+
+###  https://w3id.org/semanticarts/ns/data/gist/_Requirement_REMOVE_NL
+<https://w3id.org/semanticarts/ns/data/gist/_Requirement_REMOVE_NL> rdf:type owl:NamedIndividual ,
+                                                                             gist:Requirement ;
+                                                                    skos:definition "Internal new line characters (i.e. CR and LF) should be removed." .
+
+
+###  https://w3id.org/semanticarts/ns/data/gist/_Requirement_TRIM
+<https://w3id.org/semanticarts/ns/data/gist/_Requirement_TRIM> rdf:type owl:NamedIndividual ,
+                                                                        gist:Requirement ;
+                                                               skos:definition "Leading and terminating whitespace and tabs should be removed." .
+
+
+###  https://w3id.org/semanticarts/ns/data/gist/_Requirement_classname_midfix
+<https://w3id.org/semanticarts/ns/data/gist/_Requirement_classname_midfix> rdf:type owl:NamedIndividual ,
+                                                                                    gist:Requirement ;
+                                                                           skos:definition "The IRI for an RDF/OWL instance must contain the name of the top-level class of which it is a type." ;
+                                                                           skos:example " :_Requirement_classname_midfix indicates an instance of gist:Requirement." .
+
+
+###  https://w3id.org/semanticarts/ns/data/gist/_Requirement_lowercase_words_except_acronyms
+<https://w3id.org/semanticarts/ns/data/gist/_Requirement_lowercase_words_except_acronyms> rdf:type owl:NamedIndividual ,
+                                                                                                   gist:Requirement ;
+                                                                                          skos:definition "All words WRITTEN INTO an IRI template must be lowercase, except acronyms, which may retain uppercase spelling. The requirement governs the template's own text; it does not govern the characters a slot expansion contributes, which are fixed by the source value and by _Requirement_normalization_strict." ;
+                                                                                          skos:example ":_Organization_IBM_human_resources" ;
+                                                                                          skos:scopeNote """
+                 Scoped for the same reason as _Requirement_separator_underscore, and with the
+                 same consequence if it is not. Case-folding a slot value is a lossy merge:
+                 'Smith, John' and 'SMITH, John' are two people and would mint one IRI. It
+                 also contradicts _Requirement_normalization_strict outright, whose stated
+                 advantage over _Requirement_normalization_replace is that the original text
+                 can be recovered intact -- which it cannot be once case is discarded.
+
+                 The class-name midfix is not an exception to this requirement; it is governed
+                 by _Requirement_classname_midfix instead, which requires the class's own
+                 spelling and so carries that class's capitalization.
+                 """ .
+
+
+###  https://w3id.org/semanticarts/ns/data/gist/_Requirement_normalization_replace
+<https://w3id.org/semanticarts/ns/data/gist/_Requirement_normalization_replace> rdf:type owl:NamedIndividual ,
+                                                                                         gist:Requirement ;
+                                                                                skos:definition "Non-URI compatible characters may be normalized using a SPARQL REPLACE function (or equivalent)." ;
+                                                                                skos:example " _Person_Watanabe_Naoko where the original text 'Watanabe, Naoko' underwent replacement of non-word characters by a '_'." ;
+                                                                                skos:scopeNote "This method leads to URIs that are easier to read by a human but that are more lossy than strict normalization because the original text cannot generally be recovered intact." .
+
+
+###  https://w3id.org/semanticarts/ns/data/gist/_Requirement_normalization_strict
+<https://w3id.org/semanticarts/ns/data/gist/_Requirement_normalization_strict> rdf:type owl:NamedIndividual ,
+                                                                                        gist:Requirement ;
+                                                                               skos:definition "Non-URI compatible characters are to be normalized using the SPARQL ENCODE_FOR_URI function." ;
+                                                                               skos:example "_Person_Watanabe%2C%20Naoko" .
+
+
+###  https://w3id.org/semanticarts/ns/data/gist/_Requirement_separator_colon
+<https://w3id.org/semanticarts/ns/data/gist/_Requirement_separator_colon> rdf:type owl:NamedIndividual ,
+                                                                                   gist:Requirement ;
+                                                                          skos:definition "Two adjacent slot expansions in the local part of an IRI are separated by the colon character ':'." ;
+                                                                          skos:example "The template local part '_PublicationContribution_{persid}:{pubid}' expands to _PublicationContribution_Abay%2C%20Kibrom%20A.:31f0e2ff-a9ac-52b3-9ce8-ecb2f1c78ab9 -- one raw ':', at the slot boundary." ;
+                                                                          skos:scopeNote """
+                 The separator between two slots cannot be '_'. Under
+                 _Requirement_normalization_strict a slot expands through ENCODE_FOR_URI,
+                 which leaves RFC 3986's unreserved set (A-Za-z0-9-._~) alone -- so an '_'
+                 the template placed is indistinguishable from an '_' the value contained,
+                 and 'a_b' + 'c' and 'a' + 'b_c' expand to the same IRI. A separator a value
+                 can forge is not a separator, and the failure is a silent merge of two nodes
+                 into one.
+
+                 ':' is outside the unreserved set, so strict normalization escapes it to %3A
+                 inside any value; a raw ':' in the local part can therefore only be one the
+                 template placed. It is also legal unescaped in a Turtle PN_LOCAL, so the
+                 minted IRI still abbreviates as prefix:_Class_a:b. '/' passes the first test
+                 and fails the second.
+                 """ .
+
+
+###  https://w3id.org/semanticarts/ns/data/gist/_Requirement_separator_underscore
+<https://w3id.org/semanticarts/ns/data/gist/_Requirement_separator_underscore> rdf:type owl:NamedIndividual ,
+                                                                                        gist:Requirement ;
+                                                                               skos:definition "Distinct words WITHIN one component of the local part of an IRI are separated by the underscore character '_'. The requirement governs the words an author writes into the template -- the class-name midfix and any literal text between slots -- and not the boundary between two slot expansions, which is _Requirement_separator_colon." ;
+                                                                               skos:example ":_RewriteMode_rewrite" ;
+                                                                               skos:scopeNote """
+                 Scoped deliberately. Stated over the whole local part it is unsatisfiable
+                 alongside _Requirement_normalization_strict, because a slot value may itself
+                 contain an unescaped '_' and no reader can then tell a separator from data.
+                 Restricted to positions where no value is expanded, the two requirements hold
+                 together: everything the template author writes is underscore-separated,
+                 every slot boundary is colon-separated, and the two are distinguishable by
+                 inspection.
+                 """ .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
