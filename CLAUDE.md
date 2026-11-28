@@ -16,14 +16,14 @@ It parses the ontology, shapes and example; checks that the vocabulary declares 
 
 ## Layout
 
-- `ontologies/`: `SparqlPatternsDefinitions.ttl` (the vocabulary), `SparqlPatternsShapes.ttl` (SHACL), `catalog-v001.xml` (local import resolution for Protégé).
+- `ontologies/`: `SparqlPatternDefinitions.ttl` (the vocabulary), `SparqlPatternsShapes.ttl` (SHACL), `catalog-v001.xml` (local import resolution for Protégé).
 - `examples/`, `queries/`: a worked variable declaration, and a query that reads a variable's bindings.
 - `documentation/`: the slide deck (`slides/` SVG is the source; `png/` is rendered at 3×, e.g. `rsvg-convert -z 3 in.svg -o out.png`), speaker notes, design notes and reference papers.
 
 ## Constraints
 
-- SparqlRules expects this repo checked out beside it (`../SparqlPatterns`) and reads `ontologies/SparqlPatternsDefinitions.ttl` and `ontologies/SparqlPatternsShapes.ttl` by those names. Don't rename or move them without updating SparqlRules.
-- Don't change the IRIs (`https://w3id.org/sparqlpatterns/ns/`, `https://w3id.org/sparqlpatterns/ontology/SparqlPatternsDefinitions`, `.../SparqlPatternsShapes`). Rules in SparqlRules and in applications depend on them.
+- SparqlRules expects this repo checked out beside it (`../SparqlPatterns`) and reads `ontologies/SparqlPatternDefinitions.ttl` and `ontologies/SparqlPatternsShapes.ttl` by those names. Don't rename or move them without updating SparqlRules.
+- Don't change the IRIs (`https://w3id.org/sparqlpatterns/ns/`, `https://w3id.org/sparqlpatterns/ontology/SparqlPatternDefinitions`, `.../SparqlPatternsShapes`). Rules in SparqlRules and in applications depend on them.
 - Keep patterns as RDF, never SPARQL strings, and keep `spat:SparqlPattern` a pure BGP; `documentation/design-notes.md` explains why.
 
 ## Branching

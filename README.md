@@ -3,7 +3,7 @@
 ## Introduction
 Sparql Patterns are a pure RDF representation of a graph's shape. They are similar to Datalog and SPIN notation, but come with the extra advantage of being SHACL-enforceable (as they are pure RDF) and pretty easy to read and understand by a human. Here's one pattern, adapted from a real-world example, and the accompanying application-specific triples that support its IRI minting.
 
-(The prefix `spat:` refers to terms in SparqlPatternsDefinitions; `ex:` is the application's own namespace.)
+(The prefix `spat:` refers to terms in SparqlPatternDefinitions; `ex:` is the application's own namespace.)
 
 ```
 :_Author_1 a gist:Person, spat:SparqlVariable ;
@@ -53,7 +53,7 @@ A more advanced application of the compiler idea is to use traditional, determin
 Since early 2026, patterns have supplied the rules for an LLM-based parser of long PDF documents.
 
 ## Future Directions
-The structured data extract features in the ontology `ontologies/SparqlPatternsDefinitions.ttl` define a small set of terms that assert basic data cleansing and filtering. These work well for the limited datasets that have been mapped with the pattern technique (a public catalogue of publications), but will need expansion to handle more complex cases in a deterministic fashion. Of course, it is always possible to simply give the LLM more "soft" instructions on data cleaning. That will work until it doesn't.
+The structured data extract features in the ontology `ontologies/SparqlPatternDefinitions.ttl` define a small set of terms that assert basic data cleansing and filtering. These work well for the limited datasets that have been mapped with the pattern technique (a public catalogue of publications), but will need expansion to handle more complex cases in a deterministic fashion. Of course, it is always possible to simply give the LLM more "soft" instructions on data cleaning. That will work until it doesn't.
 
 The more advanced IRI minting features, such as TemplateSlot and LiteralVariable, are next to be tried on the PDF parser.
 
@@ -96,7 +96,7 @@ The SparqlRules vocabulary offers a straightforward way to associate a real-worl
 
 | Path | What it holds |
 |---|---|
-| `ontologies/SparqlPatternsDefinitions.ttl` | the pattern vocabulary (`spat:`): variables, IRI minting, data-source mapping |
+| `ontologies/SparqlPatternDefinitions.ttl` | the pattern vocabulary (`spat:`): variables, IRI minting, data-source mapping |
 | `ontologies/SparqlPatternsShapes.ttl` | SHACL shapes for that vocabulary |
 | `ontologies/catalog-v001.xml` | resolves the imports locally for Protégé |
 | `examples/example_variable.ttl` | a worked variable and minting declaration |

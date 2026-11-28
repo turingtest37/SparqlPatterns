@@ -1,6 +1,6 @@
 # SparqlPatterns Definitions — Design Notes & Improvement Backlog
 
-Scope: this file is about the **pattern language itself** (`SparqlPatternsDefinitions.ttl`).
+Scope: this file is about the **pattern language itself** (`SparqlPatternDefinitions.ttl`).
 For how the language is *used* to write and run rules (compilation, execution), see
 [SparqlRules](https://github.com/turingtest37/SparqlRules).
 
@@ -11,7 +11,7 @@ this doc describes below -- now lives in the
 [SparqlRules](https://github.com/turingtest37/SparqlRules)
 project (`ontologies/SparqlRulesDefinitions.ttl`, prefix `srul:`), together with the Python
 compiler that runs those rules, so that any engine that executes rewrite rules can use it.
-`SparqlPatternsDefinitions.ttl` keeps the pattern vocabulary itself (`SparqlPattern`,
+`SparqlPatternDefinitions.ttl` keeps the pattern vocabulary itself (`SparqlPattern`,
 `SparqlVariable`, IRI minting) and the data-source/`SourceMap` mapping vocabulary. The
 design rationale below still applies to `Rule` conceptually; only its IRI namespace and
 home file changed.
@@ -70,7 +70,7 @@ Files in this repo:
 
 | file | what it is |
 |---|---|
-| `ontologies/SparqlPatternsDefinitions.ttl` | the pattern/variable/minting/data-source vocabulary |
+| `ontologies/SparqlPatternDefinitions.ttl` | the pattern/variable/minting/data-source vocabulary |
 | `ontologies/SparqlPatternsShapes.ttl` | SHACL constraints on variables, minting and data sources |
 | `examples/example_variable.ttl` | a worked variable/minting declaration |
 | `queries/convert_to_sparql.rq` | reads a SparqlVariable's bindings out as subject/predicate/object |

@@ -51,7 +51,7 @@ def check(label, condition, detail=""):
 
 
 print("\n1. parsing")
-for f, fmt, least in (("SparqlPatternsDefinitions.ttl", "turtle", 60),
+for f, fmt, least in (("SparqlPatternDefinitions.ttl", "turtle", 60),
                       ("SparqlPatternsShapes.ttl", "turtle", 15),
                       ("example_variable.ttl", "turtle", 8)):
     try:
@@ -69,7 +69,7 @@ print("\n1b. the vocabulary declares no instances of its own terms")
 # whatever is being compiled. spat:_Thing_sample_1 did exactly that; it now lives in
 # example_variable.ttl. This guards the regression.
 SPAT = rdflib.Namespace("https://w3id.org/sparqlpatterns/ns/")
-vocab = rdflib.Graph().parse(p("SparqlPatternsDefinitions.ttl"), format="turtle")
+vocab = rdflib.Graph().parse(p("SparqlPatternDefinitions.ttl"), format="turtle")
 for cls in ("SparqlVariable", "SparqlPattern"):
     stray = list(vocab.subjects(rdflib.RDF.type, SPAT[cls]))
     check(f"no spat:{cls} instances in the vocabulary", not stray,

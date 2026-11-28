@@ -2,5 +2,5 @@
 <catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
     <group id="Folder Repository, directory=, recursive=true, Auto-Update=true, version=2" prefer="public" xml:base=""/>
     <uri name="https://w3id.org/semanticarts/ontology/gistCore14.0.0" uri="https://w3id.org/semanticarts/ontology/gistCore"/>
-    <uri name="https://w3id.org/sparqlpatterns/ontology/SparqlPatternsDefinitionsX.x.x" uri="SparqlPatternsDefinitions.ttl"/>
+    <uri name="https://w3id.org/sparqlpatterns/ontology/SparqlPatternDefinitionsX.x.x" uri="SparqlPatternDefinitions.ttl"/>
 </catalog>

@@ -12,7 +12,7 @@
 
 <https://w3id.org/sparqlpatterns/ontology/SparqlPatternsShapes>
     rdf:type owl:Ontology ;
-    owl:imports <https://w3id.org/sparqlpatterns/ontology/SparqlPatternsDefinitions> ;
+    owl:imports <https://w3id.org/sparqlpatterns/ontology/SparqlPatternDefinitions> ;
     skos:definition "Validation shapes for the SparqlPatterns vocabulary." ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:rightsHolder "Doug Beeson and Semantic Arts, Inc." ;
@@ -212,7 +212,7 @@ spats:RequiresDatatypeShape
     sh:message "Only a spat:LiteralVariable carries spat:requiresDatatype: a resource variable stands for a node, which has no datatype." .
 
 # "Every LiteralVariable declares exactly one datatype" was an owl:equivalentClass in
-# SparqlPatternsDefinitions.ttl, resting on an owl:Restriction over spat:requiresDatatype.
+# SparqlPatternDefinitions.ttl, resting on an owl:Restriction over spat:requiresDatatype.
 # That is not OWL DL: requiresDatatype must be an AnnotationProperty, because its object is a
 # datatype IRI and OWL 2 forbids punning a datatype as an individual, and an annotation
 # property may not appear in a class expression. The axiom therefore put every importing
