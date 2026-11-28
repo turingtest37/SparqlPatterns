@@ -9,7 +9,7 @@ For how the language is *used* to write and run rules (compilation, execution), 
 `ApplicationStrategy`, `FilterCondition` and the rest of the rule-execution machinery
 this doc describes below -- now lives in the
 [SparqlRules](https://github.com/turingtest37/SparqlRules)
-project (`ontologies/SparqlRulesDefinitions.ttl`, prefix `srul:`), together with the Python
+project (`ontologies/SparqlRuleDefinitions.ttl`, prefix `srul:`), together with the Python
 compiler that runs those rules, so that any engine that executes rewrite rules can use it.
 `SparqlPatternDefinitions.ttl` keeps the pattern vocabulary itself (`SparqlPattern`,
 `SparqlVariable`, IRI minting) and the data-source/`SourceMap` mapping vocabulary. The
