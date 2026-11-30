@@ -508,7 +508,7 @@ spat:SparqlPattern rdf:type owl:Class ;
                    skos:scopeNote """A SparqlPattern's IRI is also the IRI of the named graph that holds its pattern triples: the pattern IS its graph. This is what makes a pattern's extent answerable -- 'which triples am I compiling?' is GRAPH <pattern> { ?s ?p ?o } -- without adding any membership vocabulary. The SparqlPattern can indicate another named graph as the source of the triples to evaluate against the pattern.
 Pattern content lives inside the named graph; the description of a variable (variableText, iriTemplate, oneOf, instructionText, and the rdf:type spat:SparqlVariable assertion) lives in the default graph. A compiler can therefore emit the graph's triples as a Basic Graph Pattern directly.
 Because Turtle cannot express named graphs, pattern instances are serialised as TriG.
-A pattern triple may hold an RDF 1.2 triple term, <<( s p o )>>, as its object. A variable inside a triple term, at any depth, counts as being in the position it holds there, so a pattern triple whose object is <<( ?a ex:p ?b )>> contains SparqlVariables. Such patterns are written in TriG 1.2; SparqlRules compiles them under its sparql12 target.""" .
+A pattern triple may hold an RDF 1.2 triple term, <<( s p o )>>, as its object. A variable may sit inside a triple term, at any depth: it is a variable of the pattern like any other, and its position (subject, predicate or object) is the one it has inside that triple term. So a pattern triple whose object is <<( ?a ex:p ?b )>> contains the SparqlVariables ?a and ?b. Such patterns are written in TriG 1.2; SparqlRules compiles them under its sparql12 and srl targets.""" .
 
 
 ###  https://w3id.org/sparqlpatterns/ns/SparqlVariable
