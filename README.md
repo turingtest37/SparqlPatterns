@@ -1,7 +1,7 @@
 # SparqlPatterns
 
 ## Introduction
-Sparql Patterns are a pure RDF representation of a graph's shape. They are similar to Datalog and SPIN notation, but come with the extra advantage of being SHACL-enforceable (as they are pure RDF) and pretty easy to read and understand by a human. Here's one pattern, adapted from a real-world example, and the accompanying application-specific triples that support its IRI minting.
+Sparql Patterns are a pure RDF representation of a graph's shape. They are similar to Datalog and SPIN notation, but come with the extra advantage of being SHACL-enforceable (as they are pure RDF) and pretty easy to read and understand by a human. How far rules over these patterns are Datalog, and where they go beyond it, is set out in SparqlRules' [Where the Datalog fragment ends](https://github.com/turingtest37/SparqlRules/blob/develop/documentation/datalog-fragment.md). Here's one pattern, adapted from a real-world example, and the accompanying application-specific triples that support its IRI minting.
 
 (The prefix `spat:` refers to terms in SparqlPatternDefinitions; `ex:` is the application's own namespace.)
 
