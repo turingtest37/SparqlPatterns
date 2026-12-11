@@ -10,15 +10,16 @@
 @prefix ex3:    <http://example.org/data/> .
 
 
-# The Minting Function defines the ruleset for how to mint an IRI
-ex3:_MintingFunction_sample a spat:MintingFunction ;
+# The Minting Function defines the instructions minting an IRI
+ex3:_MintingFunction:sample a spat:MintingFunction ;
     gist:conformsTo ex3:_IriMintingPolicy_my_policy ; # <== hints to a compiler on how to make IRIs consistently
     spat:namespace "http://example.org/data/"^^xsd:anyURI ; # also takes a plain string
-    spat:localTemplate "_Thing_sample_{id}" ;    # The IRI stripped of namespace context, making it easy to change
+    spat:localTemplate "_Thing:sample:{id}" ;    # The IRI stripped of namespace context, making it easy to change
 .
 
-# An IRI Resource that acts as a stand-in for a Literal value
-ex3:_LiteralVariable_sample_id a spat:LiteralVariable ;
+# An IRI Resource that acts as a stand-in for a Literal value in minting slots
+# These also show up a lot when creating Sparql Rules
+ex3:_LiteralVariable:sample_id a spat:LiteralVariable ;
     spat:variableText "?id" ;
     spat:requiresDatatype xsd:string ;
 .
@@ -27,9 +28,10 @@ ex3:_LiteralVariable_sample_id a spat:LiteralVariable ;
 ex:_Thing_sample_1 rdf:type owl:NamedIndividual, owl:Thing, spat:SparqlVariable ;
     gist:idText "?id"^^spat:var ;
     skos:definition """Provides a template for minting an owl:Thing instance based on an id value that may come from structured or unstructured sources.""" ;
-    skos:example "ex:_Thing_sample_19640401" ;
+    skos:example "ex:_Thing:sample:19640401 a owl:Thing" ;
     skos:prefLabel "Sample" ;
     spat:variableText "?thing_sample" ;   # allows the SparqlVariable to participate in the graph-rewriting uses of the pattern language
-    spat:isMintedBy ex3:_MintingFunction_sample ; # How to mint it
-    spat:hasSlot [ a spat:TemplateSlot ; spat:slotName "id" ; spat:hasSlotValue ex3:_LiteralVariable_sample_id ] ; # Where the minting data comes from
+    spat:isMintedBy ex3:_MintingFunction:sample ; # How to mint it
+    spat:iriTemplate "ex3:_Thing:sample:{id}" ;  # Simpler alternative to spat:. Use one or the other, not both
+    spat:hasSlot [ a spat:TemplateSlot ; spat:slotName "id" ; spat:hasSlotValue ex3:_LiteralVariable:sample_id ] ; # Where the minting data comes from
 .
