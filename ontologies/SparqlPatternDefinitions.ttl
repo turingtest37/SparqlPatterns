@@ -17,19 +17,22 @@
 	owl:imports <https://w3id.org/semanticarts/ontology/gistCore14.1.0> ;
 	owl:versionIRI <https://w3id.org/sparqlpatterns/ontology/SparqlPatternDefinitionsX.x.x> ;
 	skos:definition "Defines a vocabulary to represent SPARQL Basic Graph Patterns (typically involving variables) as pure RDF triples."^^xsd:string ;
-	skos:example '''prefix spat: <https://w3id.org/sparqlpatterns/ns/>
-prefix v: <https://w3id.org/sparqlpatterns/ns/var/>
+	skos:example '''
+	@prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/> .
+	@prefix spat: <https://w3id.org/sparqlpatterns/ns/>
+	@prefix v: <https://w3id.org/sparqlpatterns/ns/var/>
 
-v:_Event:1 gist:Event ;
-    gist:actualStartDateTime "?start_dt"^^spat:var ;
-    gist:actualEndDateTime "?end_dt"^^spat:var ;
-    gist:occursIn v:_Place:1 ;
-.
+	v:_Event rdf:type gist:Event ;
+		gist:actualStartDateTime "?start_dt"^^spat:var ;
+		gist:actualEndDateTime "?end_dt"^^spat:var ;
+		gist:occursIn v:_Place ;
+	.
 
-v:_Event:1 a spat:SparqlVariable ;
-spat:variableText "?event" ;
-spat:iriTemplate "ex:_Event:{place}:{start}:{end}" ;
-.'''^^xsd:string ;
+	v:_Event rdf:type spat:SparqlVariable ;
+		spat:variableText "?event" ;
+		spat:iriTemplate "ex:_Event:{place}:{start}:{end}" ;
+	.
+	'''^^xsd:string ;
 	skos:prefLabel "Sparql Pattern Definitions"^^xsd:string ;
 	.
 
