@@ -15,7 +15,7 @@
 	dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
 	dcterms:rightsHolder "Douglas Beeson and Semantic Arts, Inc."^^xsd:string ;
 	owl:imports <https://w3id.org/semanticarts/ontology/gistCore14.1.0> ;
-	owl:versionIRI <https://w3id.org/sparqlpatterns/ontology/SparqlPatternDefinitions1.0.0> ;
+	owl:versionIRI <https://w3id.org/sparqlpatterns/ontology/SparqlPatternDefinitionsX.x.x> ;
 	skos:definition "Defines a vocabulary to represent SPARQL Basic Graph Patterns (typically involving variables) as pure RDF triples."^^xsd:string ;
 	skos:example '''prefix spat: <https://w3id.org/sparqlpatterns/ns/>
 prefix v: <https://w3id.org/sparqlpatterns/ns/var/>
